@@ -2,30 +2,32 @@ import type { GateKind } from "../quantum/gate-kind";
 import { GATE_STYLE } from "./gate-style";
 import { h } from "./h";
 
-/** The gates on offer. The selected one is placed when you click an empty slot. */
-export function gatePalette(gates: GateKind[], selected: GateKind, onSelect: (kind: GateKind) => void): HTMLElement {
-  const about = GATE_STYLE[selected];
+/** In guided puzzles a button plays the move. On the grid it picks a tool. */
+export function gatePalette(
+  gates: GateKind[],
+  selected: GateKind | null,
+  onSelect: (kind: GateKind) => void,
+  full: boolean,
+): HTMLElement {
   return h(
-    "section",
-    { class: "palette" },
-    h(
-      "div",
-      { class: "palette-gates" },
-      ...gates.map((kind) =>
-        h(
-          "button",
-          {
-            class: `gate-button${kind === selected ? " selected" : ""}`,
-            style: `--gate:${GATE_STYLE[kind].color}`,
-            title: GATE_STYLE[kind].about,
-            onclick: () => onSelect(kind),
-          },
-          h("span", { class: "chip" }, GATE_STYLE[kind].symbol),
-          GATE_STYLE[kind].name,
-        ),
-      ),
-    ),
-    h("p", { class: "gate-about" }, h("strong", {}, `${about.name}: `), about.about),
-    h("p", { class: "hint" }, "Click an empty slot to place it. Click a placed gate to remove it."),
+    "div",
+    { class: selected ? "palette" : "palette guided" },
+    ...gates.map((kind) => {
+      const gate = GATE_STYLE[kind];
+      return h(
+        "button",
+        {
+          class: "gate-button", id: `gate-${kind}`,
+          style: `--gate:${gate.color}`,
+          title: gate.about,
+          "aria-label": `${gate.name} (${gate.symbol})`,
+          disabled: full,
+          "aria-pressed": selected ? String(kind === selected) : null,
+          onclick: () => onSelect(kind),
+        },
+        h("span", { class: "chip" }, gate.symbol),
+        gate.name,
+      );
+    }),
   );
 }

@@ -1,60 +1,52 @@
 import { basisLabel } from "../quantum/basis-label";
-import type { Complex } from "../quantum/complex";
 import type { DensityMatrix } from "../quantum/density-matrix";
 import { h } from "./h";
+import { icon } from "./icon";
 import { phaseDial } from "./phase-dial";
 
-export interface OutcomeBarsOptions {
-  caption: string;
+interface Options {
   target: DensityMatrix | null;
-  showTargetPhase: boolean;
-  solved: boolean;
-  shots: number[];
+  previous: number[];
+  showPhase: boolean;
+  matchPhase: boolean;
+  inspect: number | null;
+  onEnd: () => void;
 }
 
-/** One bar per outcome showing its chance, with a phase dial below and the target as a dashed outline. */
-export function outcomeBars(state: DensityMatrix, options: OutcomeBarsOptions): HTMLElement {
+export function outcomeBars(state: DensityMatrix, options: Options): HTMLElement {
+  const { target, inspect, matchPhase, showPhase } = options;
   const probs = state.probabilities();
-  const amps = state.amplitudes();
-  const targetProbs = options.target?.probabilities() ?? null;
-  const targetAmps = options.showTargetPhase ? (options.target?.amplitudes() ?? null) : null;
-  const scale = longest(amps);
-  const targetScale = longest(targetAmps);
-
-  const columns = probs.map((p, i) =>
-    h(
-      "div",
-      { class: "outcome" },
-      h("div", { class: "pct" }, percent(p)),
-      h(
-        "div",
-        { class: "track" },
-        targetProbs ? h("div", { class: "target", style: `height:${targetProbs[i] * 100}%` }) : null,
-        h("div", { class: "fill", style: `height:${p * 100}%` }),
-      ),
-      h("div", { class: "label" }, basisLabel(i, state.qubits)),
-      phaseDial({ amplitude: amps?.[i] ?? null, scale, target: targetAmps?.[i], targetScale }),
-      h("div", { class: "shots" }, options.shots[i] ? `×${options.shots[i]}` : ""),
-    ),
-  );
-
+  const amps = showPhase ? state.amplitudes() : null;
+  const goal = target?.probabilities();
+  const goalAmps = matchPhase ? target?.amplitudes() : null;
+  const columns = `max-content minmax(32px, 1fr) max-content${amps ? " auto" : ""}${goal ? " auto" : ""}`;
   return h(
     "section",
-    { class: `outcomes${options.solved ? " solved" : ""}` },
-    h("p", { class: "caption" }, options.caption),
-    h("div", { class: "bars" }, ...columns),
-    h(
-      "p",
-      { class: "note" },
-      amps
-        ? "Bars: chance of each outcome. Arrows: amplitude, with phase as direction."
-        : "Mixed state: a measurement erased the phase, so there are no arrows to show.",
+    { class: "outcomes" },
+    h("div", { class: "section-head" },
+      h("h2", {}, inspect === null ? "Chances" : `After step ${inspect + 1}`),
+      inspect !== null ? h("button", { id: "show-end", class: "quiet", onclick: options.onEnd }, "Show end", icon("next", 16)) : null,
     ),
+    h(
+      "div",
+      { class: "bars", style: `grid-template-columns:${columns}` },
+      h("span", { class: "result-heading" }, "Result"),
+      h("span", {}, "Now"),
+      amps ? h("span", {}, "Phase") : null,
+      goal ? h("span", { class: "goal-heading" }, icon("target", 16), "Goal") : null,
+      ...probs.flatMap((p, i) => [
+        h("span", { class: "bit" }, basisLabel(i, state.qubits)),
+        h("div", { class: "track" }, h("div", {
+          class: "fill",
+          style: `--from:${percent(options.previous[i] ?? p)};width:${percent(p)}`,
+        })),
+        h("span", { class: "pct" }, percent(p)),
+        amps ? phaseDial(amps[i]) : null,
+        goal ? h("span", { class: "target" }, percent(goal[i]), goalAmps ? phaseDial(goalAmps[i]) : null) : null,
+      ]),
+    ),
+    showPhase && !amps ? h("p", { class: "note" }, "Reading a qubit mixed the possible results. No single set of arrows describes them.") : null,
   );
-}
-
-function longest(amps: Complex[] | null): number {
-  return amps ? Math.max(...amps.map((a) => Math.hypot(a.re, a.im))) : 1;
 }
 
 function percent(p: number): string {

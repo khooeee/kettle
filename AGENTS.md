@@ -18,7 +18,10 @@ Play locally: `npm install`, then `npm run dev`.
   - A level's target is whatever its reference solution produces (`level-target.ts`), and par is that solution's gate count.
   - `levels.test.ts` checks that every solution solves its level and that the starting board does not. Run it after editing levels.
   - `progress.ts` saves stars in localStorage. `is-unlocked.ts` opens each chapter's first level and the next level after a solve.
-- `src/styles/`: CSS, split into base and home screen, the play area, and the outcome bars.
-- `src/ui/`: plain DOM and SVG screens, built with `h()` and `s()`.
-  - `router.ts`: hash routes `#/`, `#/level/<id>`, `#/sandbox/<qubits>`.
-  - `play-screen.ts`: puts together the palette, circuit, outcome bars, measure buttons and win status.
+- `src/styles/` contains shared and menu styles, the puzzle layout, the circuit and the chance bars.
+- `src/ui/` builds the screens with plain DOM and SVG helpers.
+  - `router.ts` opens the first unfinished puzzle at `#/`. Other routes include `#/puzzles`, `#/level/<id>` and `#/sandbox/<qubits>`.
+  - `level-select-screen.ts` lists chapters, available puzzles and saved stars.
+  - `play-screen.ts` manages moves, step inspection, measurements and scoring. Guided levels append moves on one wire after any fixed starting gates. Other boards use the placement grid in `circuit-view.ts`.
+  - `outcome-bars.ts` compares the current chances with the goal. Phase arrows appear in Hidden Phase, puzzles requiring phase, Sandbox and Measure and explore.
+  - `play-screen.test.ts` uses Happy DOM to exercise the tutorial, saved progress and each solution through the controls.

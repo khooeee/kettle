@@ -3,42 +3,39 @@ import type { Chapter } from "../chapter";
 
 export const MEASURE: Chapter = {
   title: "Measure",
-  blurb: "Look at a qubit partway through and see what it costs.",
+  blurb: "See how reading a qubit mid-puzzle changes the result.",
   levels: [
     {
       id: "4-1",
-      title: "Collapse",
       qubits: 1,
       columns: 3,
       gates: ["M"],
       locked: [at("H", 0, 0), at("H", 0, 2)],
-      lesson:
-        "M measures a qubit. It becomes a plain 0 or 1 and its arrow is gone. With no phase left, there is nothing to interfere.",
-      goal: "Break the interference: make 0 and 1 equally likely.",
+      goal: "Break the interference",
+      lesson: "Two H gates take you back to 0. Can you get a 50/50 split by reading the qubit between them?",
+      takeaway: "Reading the qubit settles it on 0 or 1. The last H splits either one evenly.",
       solution: [at("M", 0, 1)],
     },
     {
       id: "4-2",
-      title: "Spooky",
       qubits: 2,
       columns: 4,
       gates: ["M"],
       locked: [at("H", 0, 0), at("C", 0, 1), at("X", 1, 1), at("H", 0, 3), at("H", 1, 3)],
-      lesson:
-        "Measuring one qubit of an entangled pair settles the other one too. Einstein called this spooky action at a distance.",
-      goal: "Measure one qubit so all four outcomes become equally likely.",
+      goal: "Open up all four results",
+      lesson: "The first two steps make a Bell pair. Read just one qubit before the final H gates to make all four results equally likely.",
+      takeaway: "Reading one half of the pair settles both qubits. The last two gates split them independently.",
       solution: [at("M", 0, 2)],
     },
     {
       id: "4-3",
-      title: "Fake pair",
       qubits: 2,
       columns: 4,
       gates: ["C", "X"],
       locked: [at("H", 0, 0), at("M", 0, 1)],
-      lesson:
-        "Measure first, then copy, and the bars look just like a Bell pair. But the arrows are gone: these are two linked coins, not entangled qubits.",
-      goal: "Make the qubits always agree.",
+      goal: "Copy the first result",
+      lesson: "The top qubit has already been read. Make the bottom qubit agree with it so you always get 00 or 11.",
+      takeaway: "These odds look like a Bell pair. Here you copied a result that was already settled, so there’s no entanglement.",
       solution: [at("C", 0, 2), at("X", 1, 2)],
     },
   ],

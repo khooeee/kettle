@@ -3,50 +3,44 @@ import { CHAPTERS } from "../game/chapters";
 import { isUnlocked } from "../game/is-unlocked";
 import type { Progress } from "../game/progress";
 import { h } from "./h";
+import { icon } from "./icon";
 import { starText } from "./star-text";
 
-/** The home screen: every chapter with its levels and stars, plus the sandbox. */
 export function levelSelectScreen(progress: Progress): HTMLElement {
+  const current = CHAPTERS.find((chapter) => chapter.levels.some((level) => !progress.starsFor(level.id)));
   return h(
     "main",
     { class: "menu" },
-    h(
-      "header",
-      { class: "menu-header" },
-      h("h1", {}, "Kettle"),
-      h("p", {}, "A tiny quantum circuit puzzle game. Place gates, watch the odds change, match the target."),
-    ),
-    ...CHAPTERS.map((chapter, i) => chapterSection(chapter, i + 1, progress)),
-    h(
-      "section",
-      { class: "chapter" },
-      h("h2", {}, "Sandbox"),
-      h("p", { class: "blurb" }, "Up to four qubits, every gate, no goal."),
-      h("div", { class: "tiles" }, h("a", { class: "tile", href: "#/sandbox/2" }, h("span", { class: "tile-title" }, "Open sandbox"))),
-    ),
+    h("h1", {}, "Puzzles"),
+    h("p", { class: "lesson" }, current
+      ? "Start with Flip and Split or try the first puzzle in any chapter."
+      : "You solved every puzzle! Try using fewer gates to earn more stars."),
+    ...CHAPTERS.map((chapter, i) => chapterSection(chapter, i + 1, progress, chapter === current)),
   );
 }
 
-function chapterSection(chapter: Chapter, number: number, progress: Progress): HTMLElement {
+function chapterSection(chapter: Chapter, number: number, progress: Progress, open: boolean): HTMLElement {
+  const count = chapter.levels.filter((level) => progress.starsFor(level.id)).length;
   return h(
-    "section",
-    { class: "chapter" },
-    h("h2", {}, `${number}. ${chapter.title}`),
-    h("p", { class: "blurb" }, chapter.blurb),
-    h(
-      "div",
-      { class: "tiles" },
-      ...chapter.levels.map((level) => {
-        const open = isUnlocked(level.id, progress);
-        const stars = progress.starsFor(level.id);
-        return h(
-          open ? "a" : "span",
-          { class: `tile${open ? "" : " closed"}${stars ? " done" : ""}`, href: open ? `#/level/${level.id}` : null },
-          h("span", { class: "tile-id" }, level.id),
-          h("span", { class: "tile-title" }, level.title),
-          h("span", { class: "tile-stars" }, open ? starText(stars) : "Locked"),
-        );
-      }),
+    "details",
+    { class: "chapter", open },
+    h("summary", {},
+      h("span", { class: "chapter-no" }, number),
+      h("span", { class: "chapter-name" }, chapter.title),
+      h("span", { class: "chapter-count" }, `${count} / ${chapter.levels.length}`),
+      icon("down"),
     ),
+    h("p", { class: "blurb" }, chapter.blurb),
+    ...chapter.levels.map((level) => {
+      const unlocked = isUnlocked(level.id, progress);
+      const stars = progress.starsFor(level.id);
+      return h(
+        unlocked ? "a" : "div",
+        { class: "puzzle", href: unlocked ? `#/level/${level.id}` : null },
+        level.goal,
+        stars ? h("span", { class: "stars", "aria-label": `${stars} stars` }, starText(stars))
+          : unlocked ? icon("next") : h("span", { "aria-label": "Locked", role: "img" }, icon("lock", 17)),
+      );
+    }),
   );
 }

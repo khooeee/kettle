@@ -1,15 +1,17 @@
 # Kettle
 
-A tiny quantum circuit puzzle game. Place gates on a few qubits, watch the probabilities change, and match the target.
+A tiny quantum puzzle game. Start with a single quantum bit, press **Flip**, and watch the chance of getting a 1 jump from 0% to 100%.
 
-Each level teaches one idea, across four chapters:
+The first three puzzles put each move on the line for you. Then you choose where it goes. Match the **Now** and **Goal** columns to solve a puzzle.
 
-1. **Flip and Split**: the X and H gates, and superposition.
-2. **Hidden Phase**: the arrows under the bars, and how phase makes outcomes add up or cancel.
-3. **Entangle**: control dots, Bell pairs and three-qubit agreement.
-4. **Measure**: what looking at a qubit partway through does to interference.
+## Puzzles
 
-There is also a sandbox with up to four qubits and every gate.
+1. **Flip and Split** introduces the X and H gates and superposition.
+2. **Hidden Phase** shows how the directions of the arrows affect the odds.
+3. **Entangle** links two or three qubits with a control dot.
+4. **Measure** explores what happens when you read a qubit partway through.
+
+Kettle saves your stars in your browser and opens the first unfinished puzzle when you return. Use **Puzzles** to pick a chapter or **Sandbox** to try every gate on up to four qubits.
 
 ## Play
 
