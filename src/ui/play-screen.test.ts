@@ -66,13 +66,52 @@ it("can undo a full guided circuit without removing the given gate", () => {
   expect(chances(screen)).toEqual(["100%", "0%"]);
 });
 
-it("shows both phase directions when equal odds alone cannot solve a puzzle", () => {
+it("teaches a phase flip by turning only the arrow for 1 while the odds stay equal", () => {
   const level = ALL_LEVELS.find((l) => l.id === "2-1")!;
   const screen = playScreen(level, level, Progress.load(null));
-  screen.querySelector<HTMLButtonElement>(".slot.empty")!.click();
+  const phases = () => Array.from(screen.querySelectorAll(".bars > .dial"), (el) => el.getAttribute("aria-label"));
+  expect(screen.querySelector(".lesson")?.textContent).toContain("Phase flip (Z)");
+  expect(phases()).toEqual(["Phase 0 degrees", "No phase"]);
+  button(screen, "Place Split, step 1, line 1").click();
+  expect(phases()).toEqual(["Phase 0 degrees", "Phase 0 degrees"]);
+  expect(screen.querySelector(".feedback")?.textContent).toContain("both arrows point right");
   expect(chances(screen)).toEqual(["50%", "50%"]);
   expect(screen.querySelector(".solved")).toBeNull();
   expect(screen.querySelector('.target [aria-label="Phase 180 degrees"]')).not.toBeNull();
+
+  button(screen, "Phase flip (Z)").click();
+  expect(screen.querySelector(".turning")).toBeNull();
+  button(screen, "Place Phase flip, step 2, line 1").click();
+  expect(phases()).toEqual(["Phase 0 degrees", "Phase 180 degrees"]);
+  expect(chances(screen)).toEqual(["50%", "50%"]);
+  expect(screen.querySelectorAll(".turning")).toHaveLength(1);
+  expect(screen.querySelector(".turning")).toBe(screen.querySelectorAll(".bars > .dial")[1]);
+  expect(screen.querySelector(".solved")?.textContent).toContain("right to left");
+});
+
+it("explains why Z before a split has no visible effect", () => {
+  const level = ALL_LEVELS.find((l) => l.id === "2-1")!;
+  const screen = playScreen(level, level, Progress.load(null));
+  button(screen, "Phase flip (Z)").click();
+  button(screen, "Place Phase flip, step 1, line 1").click();
+  expect(screen.querySelector(".feedback")?.textContent).toContain("0% chance");
+  expect(chances(screen)).toEqual(["100%", "0%"]);
+  expect(screen.querySelector(".turning")).toBeNull();
+  expect(screen.querySelector(".solved")).toBeNull();
+});
+
+it("shows how the second Split turns the phase difference into a different result", () => {
+  const level = ALL_LEVELS.find((l) => l.id === "2-2")!;
+  const screen = playScreen(level, level, Progress.load(null));
+  expect(chances(screen)).toEqual(["100%", "0%"]);
+  button(screen, "Place Phase flip, step 2, line 1").click();
+  expect(chances(screen)).toEqual(["0%", "100%"]);
+  button(screen, "Measure and explore").click();
+  button(screen, "1").click();
+  expect(chances(screen)).toEqual(["50%", "50%"]);
+  button(screen, "2").click();
+  expect(chances(screen)).toEqual(["50%", "50%"]);
+  expect(screen.querySelector(".turning")?.getAttribute("aria-label")).toBe("Phase 180 degrees");
 });
 
 it("measures the selected step, clearing previous counts when the view or circuit changes", () => {

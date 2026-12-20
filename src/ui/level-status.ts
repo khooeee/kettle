@@ -2,17 +2,21 @@ import type { Level } from "../game/level";
 import { nextLevel } from "../game/next-level";
 import { starRating } from "../game/star-rating";
 import type { GateKind } from "../quantum/gate-kind";
+import type { Placement } from "../quantum/placement";
 import { GATE_STYLE } from "./gate-style";
 import { h } from "./h";
 import { icon } from "./icon";
 import { starText } from "./star-text";
 
-export function levelStatus(level: Level, used: number, solved: boolean, tool: GateKind): HTMLElement {
+export function levelStatus(level: Level, moves: Placement[], solved: boolean, tool: GateKind): HTMLElement {
+  const used = moves.length;
   if (!solved) {
+    const hint = level.guided
+      ? guidance(level.guided, used, level.columns - level.locked.length)
+      : level.hint?.(moves);
     return h("div", { class: "feedback", role: "status" },
       icon("bulb", 26),
-      h("p", {}, level.guided ? guidance(level.guided, used, level.columns - level.locked.length)
-        : h("span", {}, h("strong", {}, GATE_STYLE[tool].name + ". "), GATE_STYLE[tool].about)),
+      h("p", {}, hint ?? h("span", {}, h("strong", {}, GATE_STYLE[tool].name + ". "), GATE_STYLE[tool].about)),
     );
   }
   const par = level.solution.length;

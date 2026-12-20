@@ -14,9 +14,18 @@ export const HIDDEN_PHASE: Chapter = {
       gates: ["H", "Z"],
       locked: [],
       matchPhase: true,
-      goal: "Point the arrows apart",
-      lesson: "Split the chances 50/50, then turn the arrow for 1 around. Each arrow’s direction is called its phase.",
-      takeaway: "Z changed the phase without changing the odds. The next puzzle shows why that matters.",
+      goal: "Flip the arrow for 1",
+      lesson: "Each arrow’s direction shows its phase. Phase flip (Z) turns the arrow for 1 halfway around. The chances stay the same.",
+      hint(moves) {
+        if (!moves.length) return "Start with Split (H) in the first spot. Which way do the two arrows point?";
+        const splits = moves.filter((move) => move.kind === "H");
+        if (!splits.length) return "There’s no arrow to turn while 1 has a 0% chance. Try Split before Phase flip.";
+        if (splits.length > 1) return "You only need one Split for this puzzle. Try keeping just the first one.";
+        if (splits[0].column === this.columns - 1) return "Leave a spot after Split so you can turn the arrow for 1.";
+        if (moves.length === this.columns) return "Two phase flips undo each other. Try removing one.";
+        return "After Split, both arrows point right. Place Phase flip (Z) in the next spot and watch the arrow for 1.";
+      },
+      takeaway: "Z turned the arrow for 1 from right to left. Both chances stayed at 50%. What will another Split do?",
       solution: [at("H", 0, 0), at("Z", 0, 1)],
     },
     {
@@ -25,9 +34,9 @@ export const HIDDEN_PHASE: Chapter = {
       columns: 3,
       gates: ["Z"],
       locked: H_SANDWICH(2),
-      goal: "Get a 1 without a flip",
-      lesson: "Two H gates usually undo each other. Try turning one arrow around before the second H brings the two paths back together.",
-      takeaway: "The paths now cancel out for 0 and add up for 1. That’s interference at work.",
+      goal: "Get a 1 without X",
+      lesson: "Two Split gates in a row bring you back to 0. What happens if the arrows point opposite ways before the second Split?",
+      takeaway: "With matching arrows, the second Split gives 0. With opposite arrows, the paths to 0 cancel out and you always get 1.",
       solution: [at("Z", 0, 1)],
     },
     {

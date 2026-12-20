@@ -13,6 +13,8 @@ export interface Level extends Board {
   takeaway: string;
   /** Introduce gates one at a time on a single wire before teaching placement. */
   guided?: { hint: string; retry: string };
+  /** Optional coaching for a grid puzzle, based on the gates placed so far. */
+  hint?: (moves: readonly Placement[]) => string;
   solution: Placement[];
   /** Also require the phase arrows to match, not just the bars. */
   matchPhase?: boolean;

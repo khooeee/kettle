@@ -14,7 +14,7 @@ Play locally: `npm install`, then `npm run dev`.
   - `embed-gate.ts`, `gate-matrices.ts`, `complex-matrix.ts`: the matrix math.
   - Qubit 0 is the top wire and the leftmost digit of an outcome label (`qubit-mask.ts`, `basis-label.ts`).
 - `src/game/`: levels and progress.
-  - `chapters/`: level data, one file per chapter, listed in `chapters.ts`.
+  - `chapters/`: level data, one file per chapter, listed in `chapters.ts`. Grid puzzles can provide a hint based on the player's moves, as in the first Hidden Phase puzzle.
   - A level's target is whatever its reference solution produces (`level-target.ts`), and par is that solution's gate count.
   - `levels.test.ts` checks that every solution solves its level and that the starting board does not. Run it after editing levels.
   - `progress.ts` saves stars in localStorage. `is-unlocked.ts` opens each chapter's first level and the next level after a solve.
@@ -23,5 +23,5 @@ Play locally: `npm install`, then `npm run dev`.
   - `router.ts` opens the first unfinished puzzle at `#/`. Other routes include `#/puzzles`, `#/level/<id>` and `#/sandbox/<qubits>`.
   - `level-select-screen.ts` lists chapters, available puzzles and saved stars.
   - `play-screen.ts` manages moves, step inspection, measurements and scoring. Guided levels append moves on one wire after any fixed starting gates. Other boards use the placement grid in `circuit-view.ts`.
-  - `outcome-bars.ts` compares the current chances with the goal. Phase arrows appear in Hidden Phase, puzzles requiring phase, Sandbox and Measure and explore.
+  - `outcome-bars.ts` compares the current chances with the goal. `phase-dial.ts` shows changes in arrow direction in Hidden Phase, puzzles requiring phase, Sandbox and Measure and explore.
   - `play-screen.test.ts` uses Happy DOM to exercise the tutorial, saved progress and each solution through the controls.
