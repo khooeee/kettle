@@ -1,0 +1,65 @@
+import { at } from "../at";
+import type { Chapter } from "../chapter";
+
+export const FLIP_AND_SPLIT: Chapter = {
+  title: "Flip and Split",
+  blurb: "Flip a qubit, then split it into a superposition.",
+  levels: [
+    {
+      id: "1-1",
+      title: "Flip",
+      qubits: 1,
+      columns: 3,
+      gates: ["X"],
+      locked: [],
+      lesson: "Every qubit starts as 0. The X gate flips it, like NOT.",
+      goal: "Make the qubit 1.",
+      solution: [at("X", 0, 0)],
+    },
+    {
+      id: "1-2",
+      title: "Coin",
+      qubits: 1,
+      columns: 3,
+      gates: ["X", "H"],
+      locked: [],
+      lesson: "H puts a qubit in superposition: part 0 and part 1 at once. Measure it and you get 0 or 1, 50/50.",
+      goal: "Make 0 and 1 equally likely.",
+      solution: [at("H", 0, 0)],
+    },
+    {
+      id: "1-3",
+      title: "Undo",
+      qubits: 1,
+      columns: 3,
+      gates: ["X", "H"],
+      locked: [at("H", 0, 0)],
+      lesson:
+        "A superposition is not a coin that secretly landed on one side. Apply H again and it comes back to 0, every time.",
+      goal: "Get back to 0 for certain.",
+      solution: [at("H", 0, 1)],
+    },
+    {
+      id: "1-4",
+      title: "Two coins",
+      qubits: 2,
+      columns: 3,
+      gates: ["X", "H"],
+      locked: [],
+      lesson: "Two qubits have four outcomes: 00, 01, 10 and 11. The first digit is the top qubit.",
+      goal: "Make all four outcomes equally likely.",
+      solution: [at("H", 0, 0), at("H", 1, 0)],
+    },
+    {
+      id: "1-5",
+      title: "Heads up",
+      qubits: 2,
+      columns: 3,
+      gates: ["X", "H"],
+      locked: [],
+      lesson: "Each qubit can be set on its own.",
+      goal: "Top qubit always 1, bottom qubit a 50/50 coin.",
+      solution: [at("X", 0, 0), at("H", 1, 0)],
+    },
+  ],
+};

@@ -1,0 +1,140 @@
+:root {
+  --bg: #f7f3ec;
+  --panel: #fffdf9;
+  --ink: #22262b;
+  --muted: #6b6f76;
+  --line: #ddd5c8;
+  --accent: #2f6fdb;
+  --good: #2e9e5b;
+  --fill: #4a7fe0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+a {
+  color: var(--accent);
+}
+
+p {
+  line-height: 1.5;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--accent);
+}
+
+.button.primary {
+  background: var(--good);
+  border-color: var(--good);
+  color: #fff;
+  font-weight: 600;
+}
+
+.button.quiet {
+  color: var(--muted);
+}
+
+/* Home screen */
+
+.menu-header h1 {
+  font-size: 44px;
+  margin: 8px 0 0;
+}
+
+.menu-header p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.chapter {
+  margin-top: 28px;
+}
+
+.chapter h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.blurb {
+  color: var(--muted);
+  margin: 4px 0 12px;
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 132px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.tile:hover {
+  border-color: var(--accent);
+}
+
+.tile.done {
+  border-color: #b9dcc6;
+}
+
+.tile.closed {
+  opacity: 0.45;
+}
+
+.tile-id {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tile-title {
+  font-weight: 600;
+}
+
+.tile-stars {
+  color: #d99a1e;
+  font-size: 14px;
+}
+
+.tile.closed .tile-stars {
+  color: var(--muted);
+}
+
