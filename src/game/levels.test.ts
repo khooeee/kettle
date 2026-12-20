@@ -10,6 +10,17 @@ describe("levels", () => {
     expect(new Set(ALL_LEVELS.map((l) => l.id)).size).toBe(ALL_LEVELS.length);
   });
 
+  it("requires all three moves in the right order to get a certain 1 without X", () => {
+    const level = ALL_LEVELS.find((l) => l.id === "2-2")!;
+    const target = levelTarget(level);
+    let boards = [Circuit.build(level.qubits, level.columns, level.locked)];
+    for (let step = 0; step < level.columns; step++) {
+      boards = boards.flatMap((board) => [board, ...level.gates.map((gate) => board.place(step, 0, gate))]);
+    }
+    const wins = boards.filter((board) => isSolved(level, finalState(board), target));
+    expect(wins.map((board) => board.playerGates())).toEqual([level.solution]);
+  });
+
   describe.each(ALL_LEVELS.map((level) => [level.id, level] as const))("%s", (_, level) => {
     const target = levelTarget(level);
 

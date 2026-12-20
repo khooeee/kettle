@@ -100,12 +100,28 @@ it("explains why Z before a split has no visible effect", () => {
   expect(screen.querySelector(".solved")).toBeNull();
 });
 
-it("shows how the second Split turns the phase difference into a different result", () => {
+it("lets the player build all three steps and rewards the right order", () => {
   const level = ALL_LEVELS.find((l) => l.id === "2-2")!;
-  const screen = playScreen(level, level, Progress.load(null));
+  const progress = Progress.load(null);
+  const screen = playScreen(level, level, progress);
+  expect(screen.querySelectorAll("button.slot.empty")).toHaveLength(3);
+  button(screen, "Place Split, step 1, line 1").click();
+  button(screen, "Place Split, step 2, line 1").click();
+  button(screen, "Phase flip (Z)").click();
+  button(screen, "Place Phase flip, step 3, line 1").click();
   expect(chances(screen)).toEqual(["100%", "0%"]);
+  expect(screen.querySelector(".feedback")?.textContent).toContain("undid each other");
+  expect(progress.starsFor(level.id)).toBe(0);
+
+  button(screen, "Remove Phase flip, step 3, line 1").click();
+  button(screen, "Remove Split, step 2, line 1").click();
   button(screen, "Place Phase flip, step 2, line 1").click();
+  expect(chances(screen)).toEqual(["50%", "50%"]);
+  expect(screen.querySelector(".solved")).toBeNull();
+  button(screen, "Split (H)").click();
+  button(screen, "Place Split, step 3, line 1").click();
   expect(chances(screen)).toEqual(["0%", "100%"]);
+  expect(progress.starsFor(level.id)).toBe(3);
   button(screen, "Measure and explore").click();
   button(screen, "1").click();
   expect(chances(screen)).toEqual(["50%", "50%"]);
