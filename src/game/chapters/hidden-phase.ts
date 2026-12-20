@@ -25,19 +25,25 @@ export const HIDDEN_PHASE: Chapter = {
         if (moves.length === this.columns) return "Two phase flips undo each other. Try removing one.";
         return "After Split, both arrows point right. Place Phase flip (Z) in the next spot and watch the arrow for 1.";
       },
-      takeaway: "Z turned the arrow for 1 from right to left. Both chances stayed at 50%. What will another Split do?",
+      takeaway: "Z turned the arrow for 1 from right to left. Both chances stayed at 50%.",
       solution: [at("H", 0, 0), at("Z", 0, 1)],
     },
     {
       id: "2-2",
       qubits: 1,
       columns: 3,
-      gates: ["Z"],
-      locked: H_SANDWICH(2),
+      gates: ["H", "Z"],
+      locked: [],
       goal: "Get a 1 without X",
-      lesson: "Two Split gates in a row bring you back to 0. What happens if the arrows point opposite ways before the second Split?",
+      lesson: "Make 1 certain using only Split and Phase flip. You can use either gate more than once.",
+      hint(moves) {
+        if (moves.length < this.columns) return;
+        if (moves[0].kind === "Z") return "Your first phase flip had no arrow for 1 to turn.";
+        if (moves[1].kind === "H") return "The first two Splits undid each other and brought you back to 0.";
+        return "Two phase flips in a row turn the arrow right back where it started.";
+      },
       takeaway: "With matching arrows, the second Split gives 0. With opposite arrows, the paths to 0 cancel out and you always get 1.",
-      solution: [at("Z", 0, 1)],
+      solution: [at("H", 0, 0), at("Z", 0, 1), at("H", 0, 2)],
     },
     {
       id: "2-3",
