@@ -1,0 +1,66 @@
+import { at } from "../at";
+import type { Chapter } from "../chapter";
+
+export const ENTANGLE: Chapter = {
+  title: "Entangle",
+  blurb: "Link qubits so their outcomes depend on each other.",
+  levels: [
+    {
+      id: "3-1",
+      title: "Bell pair",
+      qubits: 2,
+      columns: 3,
+      gates: ["C", "X"],
+      locked: [at("H", 0, 0)],
+      lesson:
+        "A control dot (●) makes the other gates in its step act only when its qubit is 1. Control a flip with a qubit in superposition and the two qubits become entangled.",
+      goal: "Make the qubits always agree: 00 or 11, never 01 or 10.",
+      solution: [at("C", 0, 1), at("X", 1, 1)],
+    },
+    {
+      id: "3-2",
+      title: "Disagree",
+      qubits: 2,
+      columns: 4,
+      gates: ["H", "C", "X"],
+      locked: [],
+      lesson: "Each qubit alone looks like a fair coin. Together they are perfectly linked.",
+      goal: "Make the qubits always disagree: 01 or 10.",
+      solution: [at("H", 0, 0), at("C", 0, 1), at("X", 1, 1), at("X", 1, 2)],
+    },
+    {
+      id: "3-3",
+      title: "Minus pair",
+      qubits: 2,
+      columns: 4,
+      gates: ["H", "C", "X", "Z"],
+      locked: [],
+      matchPhase: true,
+      lesson: "Entangled pairs carry phase too. This one has the same bars as a Bell pair but different arrows.",
+      goal: "Match the bars and the arrows.",
+      solution: [at("H", 0, 0), at("Z", 0, 1), at("C", 0, 2), at("X", 1, 2)],
+    },
+    {
+      id: "3-4",
+      title: "Three of a kind",
+      qubits: 3,
+      columns: 4,
+      gates: ["H", "C", "X"],
+      locked: [],
+      lesson: "One control dot drives every other gate in its step.",
+      goal: "Make all three qubits agree: 000 or 111.",
+      solution: [at("H", 0, 0), at("C", 0, 1), at("X", 1, 1), at("X", 2, 1)],
+    },
+    {
+      id: "3-5",
+      title: "Untangle",
+      qubits: 2,
+      columns: 5,
+      gates: ["H", "C", "X"],
+      locked: [at("H", 0, 0), at("C", 0, 1), at("X", 1, 1)],
+      lesson: "No gate on a single qubit can undo entanglement. It takes another controlled gate.",
+      goal: "Get back to 00 for certain.",
+      solution: [at("C", 0, 2), at("X", 1, 2), at("H", 0, 3)],
+    },
+  ],
+};

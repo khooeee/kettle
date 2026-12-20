@@ -1,0 +1,190 @@
+/* Level header */
+
+.back {
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.screen-header h1 {
+  margin: 8px 0 4px;
+  font-size: 28px;
+}
+
+.level-id {
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: 10px;
+}
+
+.lesson {
+  margin: 4px 0;
+  max-width: 680px;
+}
+
+.goal {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--accent);
+  background: var(--panel);
+  max-width: 680px;
+}
+
+.sizes .size {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.sizes .size.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Gate palette */
+
+.palette {
+  margin-top: 18px;
+}
+
+.palette-gates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gate-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--line);
+  font: inherit;
+  cursor: pointer;
+}
+
+.gate-button.selected {
+  border-color: var(--gate);
+  box-shadow: none;
+}
+
+.chip {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--gate);
+  color: #fff;
+  font-weight: 700;
+}
+
+.gate-about {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Circuit */
+
+.circuit-wrap {
+  margin-top: 14px;
+  padding: 8px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.circuit {
+  display: block;
+  user-select: none;
+}
+
+.wire {
+  stroke: #a9a196;
+  stroke-width: 2;
+}
+
+.wire-label {
+  font-size: 13px;
+  fill: var(--muted);
+}
+
+.step {
+  cursor: pointer;
+}
+
+.step rect {
+  fill: transparent;
+}
+
+.step:hover rect {
+  fill: #efe9df;
+}
+
+.step text {
+  font-size: 12px;
+  text-anchor: middle;
+  fill: var(--muted);
+}
+
+.step.active text {
+  fill: var(--accent);
+  font-weight: 700;
+}
+
+.inspect-band {
+  fill: #e3ecfb;
+}
+
+.control-link {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.slot {
+  cursor: pointer;
+}
+
+.slot-bg {
+  fill: transparent;
+}
+
+.slot:hover .slot-bg {
+  fill: rgba(47, 111, 219, 0.1);
+}
+
+.slot.locked {
+  cursor: default;
+}
+
+.slot.locked .slot-bg {
+  fill: none;
+  stroke: #b8afa2;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.gate.locked {
+  opacity: 0.8;
+}
+
+.gate-letter {
+  fill: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+

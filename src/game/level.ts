@@ -1,0 +1,17 @@
+import type { Placement } from "../quantum/placement";
+import type { Board } from "./board";
+
+/**
+ * A puzzle. The target is whatever the reference solution produces, so no level
+ * needs hand-computed numbers, and the solution's gate count is par.
+ */
+export interface Level extends Board {
+  id: string;
+  title: string;
+  /** The one idea this level teaches. */
+  lesson: string;
+  goal: string;
+  solution: Placement[];
+  /** Also require the phase arrows to match, not just the bars. */
+  matchPhase?: boolean;
+}

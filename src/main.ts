@@ -1,0 +1,6 @@
+import "./styles/base-and-menu.css";
+import "./styles/play.css";
+import "./styles/outcomes.css";
+import { startRouter } from "./ui/router";
+
+startRouter(document.getElementById("app")!);

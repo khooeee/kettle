@@ -1,0 +1,162 @@
+/* Outcome bars */
+
+.outcomes {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  overflow-x: auto;
+}
+
+.caption {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.bars {
+  display: flex;
+  gap: 8px;
+}
+
+.outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 42px;
+}
+
+.pct {
+  font-size: 12px;
+  color: var(--muted);
+  height: 16px;
+}
+
+.track {
+  position: relative;
+  width: 34px;
+  height: 140px;
+  border-radius: 6px;
+  background: #efe9df;
+}
+
+.track .fill,
+.track .target {
+  position: absolute;
+  bottom: 0;
+  border-radius: 6px;
+}
+
+.track .fill {
+  left: 5px;
+  right: 5px;
+  background: var(--fill);
+  transition: height 0.25s ease;
+}
+
+.track .target {
+  left: 0;
+  right: 0;
+  border: 2px dashed #8a8175;
+}
+
+.outcomes.solved .fill {
+  background: var(--good);
+}
+
+.label {
+  margin-top: 6px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 13px;
+}
+
+.dial {
+  margin-top: 4px;
+}
+
+.dial-face {
+  fill: none;
+  stroke: var(--line);
+}
+
+.dial-hand line {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.dial-hand circle {
+  fill: var(--ink);
+}
+
+.dial-target line {
+  stroke: #c9bfb1;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.dial-target circle {
+  fill: #c9bfb1;
+}
+
+.shots {
+  height: 16px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Measuring and status */
+
+.shot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.last-shot {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.status {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.status p {
+  margin: 0 0 6px;
+}
+
+.status.solved {
+  border-color: var(--good);
+  background: #eef8f1;
+}
+
+.count {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.win {
+  font-weight: 600;
+}
+
+.stars {
+  color: #d99a1e;
+  font-size: 20px;
+}
+
+.reset {
+  margin-top: 12px;
+}
