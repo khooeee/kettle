@@ -1,32 +1,37 @@
 import type { Level } from "../game/level";
 import { nextLevel } from "../game/next-level";
 import { starRating } from "../game/star-rating";
+import type { GateKind } from "../quantum/gate-kind";
+import { GATE_STYLE } from "./gate-style";
 import { h } from "./h";
+import { icon } from "./icon";
 import { starText } from "./star-text";
 
-/** Gate count against par, and the win banner with a link onward. */
-export function levelStatus(level: Level, gatesUsed: number, solved: boolean): HTMLElement {
+export function levelStatus(level: Level, used: number, solved: boolean, tool: GateKind): HTMLElement {
+  if (!solved) {
+    return h("div", { class: "feedback", role: "status" },
+      icon("bulb", 26),
+      h("p", {}, level.guided ? guidance(level.guided, used, level.columns - level.locked.length)
+        : h("span", {}, h("strong", {}, GATE_STYLE[tool].name + ". "), GATE_STYLE[tool].about)),
+    );
+  }
   const par = level.solution.length;
-  const stars = starRating(gatesUsed, par);
+  const stars = starRating(used, par);
   const next = nextLevel(level.id);
   return h(
-    "section",
-    { class: `status${solved ? " solved" : ""}` },
-    h("p", { class: "count" }, `Gates used: ${gatesUsed} · Par: ${par}`),
-    solved
-      ? h(
-          "p",
-          { class: "win" },
-          h("span", { class: "stars" }, starText(stars)),
-          stars < 3 ? ` Solved! Can you do it in ${par}?` : " Solved!",
-        )
-      : h(
-          "p",
-          { class: "hint" },
-          level.matchPhase ? "Match the dashed bars and the faint arrows." : "Match the dashed bars.",
-        ),
-    solved
-      ? h("a", { class: "button primary", href: next ? `#/level/${next.id}` : "#/" }, next ? `Next: ${next.title} →` : "All levels done →")
-      : null,
+    "div",
+    { class: "feedback solved" },
+    h("div", { role: "status" },
+      h("h3", {}, "Solved! ", h("span", { class: "stars", "aria-label": `${stars} stars` }, starText(stars))),
+      h("p", {}, level.takeaway),
+      stars < 3 ? h("p", {}, `Try using ${par} ${par === 1 ? "gate" : "gates"} for three stars.`) : null,
+    ),
+    h("a", { class: "primary", href: next ? `#/level/${next.id}` : "#/puzzles" },
+      next ? "Next puzzle" : "All puzzles", icon("next")),
   );
+}
+
+function guidance(guide: NonNullable<Level["guided"]>, used: number, limit: number): string {
+  if (used === limit) return "Out of space? Undo your last move to try a different gate.";
+  return used ? guide.retry : guide.hint;
 }

@@ -10,8 +10,13 @@
     "check": "tsc --noEmit && vitest run && vite build"
   },
   "devDependencies": {
+    "happy-dom": "^21.0.4",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1"
   }
 }

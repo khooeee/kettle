@@ -7,10 +7,12 @@ import type { Board } from "./board";
  */
 export interface Level extends Board {
   id: string;
-  title: string;
   /** The one idea this level teaches. */
   lesson: string;
   goal: string;
+  takeaway: string;
+  /** Introduce gates one at a time on a single wire before teaching placement. */
+  guided?: { hint: string; retry: string };
   solution: Placement[];
   /** Also require the phase arrows to match, not just the bars. */
   matchPhase?: boolean;

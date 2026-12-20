@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 172" fill="none">
+  <ellipse cx="108" cy="156" rx="57" ry="7" fill="#e7dcc8"/>
+  <g stroke="#282542" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Steam and glints -->
+    <path d="M32 48c-13-11 10-14 0-27M43 48c-8-8 7-12 2-20" stroke-width="4"/>
+    <path d="M171 34q2 12 13 14-11 2-13 14-2-12-13-14 11-2 13-14Z" fill="#ffcc41" stroke-width="3.5"/>
+    <path d="M192 73v12m-6-6h12M24 115v12m-6-6h12" stroke-width="3.5"/>
+    <g transform="rotate(-7 108 99)" stroke-width="4.5">
+      <!-- Arch handle with rubber grip -->
+      <path d="M70 90C44 2 179-1 149 94" stroke-width="12"/>
+      <path d="M70 90C44 2 179-1 149 94" stroke="#9992ef" stroke-width="4"/>
+      <path d="M77 44Q106 10 142 44" stroke-width="19"/>
+      <path d="M77 44Q106 10 142 44" stroke="#6551ca" stroke-width="10"/>
+      <path d="M78 42q11-12 24-13" stroke="#aca1ff" stroke-width="3"/>
+      <!-- Spout and enameled body -->
+      <path d="M65 122Q33 105 28 60l17-1q9 25 32 27" fill="#ffb52a"/>
+      <rect x="21" y="54" width="30" height="11" rx="5" fill="#ffe37e"/>
+      <path d="M78 73C55 85 45 108 54 132c8 24 106 25 115-1 8-24-7-47-31-58Z" fill="#ffca39"/>
+      <path d="M158 99c7 51-81 44-99 28 5 24 98 26 106 2q5-15-7-30" fill="#ffa127" stroke="none"/>
+      <path d="M64 108q2-11 12-17" stroke-width="7" stroke="#fff3b1"/>
+      <circle cx="107" cy="56" r="8" fill="#7161df"/>
+      <path d="M76 74q30-33 64 0" fill="#ffcd41"/>
+      <rect x="70" y="69" width="76" height="10" rx="5" fill="#ffe78f"/>
+      <!-- Face -->
+      <path d="M85 108v5m43-5v5" stroke-width="8"/>
+      <path d="M99 115q7 11 15 0"/>
+      <path d="M73 119h6m55 0h6" stroke="#ff8771" stroke-width="7"/>
+    </g>
+  </g>
+</svg>
