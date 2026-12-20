@@ -49,6 +49,14 @@
 
 .board:has(.solved) .fill { background-color: #1ea880; }
 .dial { display: block; }
+.dial.turning {
+  transform-origin: center;
+  animation: phase-turn 650ms ease-in-out;
+}
+@keyframes phase-turn {
+  from { transform: rotate(var(--from-angle)); }
+  50% { color: var(--accent); }
+}
 .sandbox .bars { row-gap: 7px; }
 .sandbox .bit { font-size: 17px; }
 

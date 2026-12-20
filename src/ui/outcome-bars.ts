@@ -6,7 +6,7 @@ import { phaseDial } from "./phase-dial";
 
 interface Options {
   target: DensityMatrix | null;
-  previous: number[];
+  previous: DensityMatrix | null;
   showPhase: boolean;
   matchPhase: boolean;
   inspect: number | null;
@@ -17,6 +17,8 @@ export function outcomeBars(state: DensityMatrix, options: Options): HTMLElement
   const { target, inspect, matchPhase, showPhase } = options;
   const probs = state.probabilities();
   const amps = showPhase ? state.amplitudes() : null;
+  const previousProbs = options.previous?.probabilities();
+  const previousAmps = amps ? options.previous?.amplitudes() : null;
   const goal = target?.probabilities();
   const goalAmps = matchPhase ? target?.amplitudes() : null;
   const columns = `max-content minmax(32px, 1fr) max-content${amps ? " auto" : ""}${goal ? " auto" : ""}`;
@@ -38,10 +40,10 @@ export function outcomeBars(state: DensityMatrix, options: Options): HTMLElement
         h("span", { class: "bit" }, basisLabel(i, state.qubits)),
         h("div", { class: "track" }, h("div", {
           class: "fill",
-          style: `--from:${percent(options.previous[i] ?? p)};width:${percent(p)}`,
+          style: `--from:${percent(previousProbs?.[i] ?? p)};width:${percent(p)}`,
         })),
         h("span", { class: "pct" }, percent(p)),
-        amps ? phaseDial(amps[i]) : null,
+        amps ? phaseDial(amps[i], previousAmps?.[i]) : null,
         goal ? h("span", { class: "target" }, percent(goal[i]), goalAmps ? phaseDial(goalAmps[i]) : null) : null,
       ]),
     ),

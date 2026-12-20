@@ -6,6 +6,7 @@ import { levelTarget } from "../game/level-target";
 import type { Progress } from "../game/progress";
 import { starRating } from "../game/star-rating";
 import { Circuit } from "../quantum/circuit";
+import type { DensityMatrix } from "../quantum/density-matrix";
 import type { GateKind } from "../quantum/gate-kind";
 import { sampleOutcome } from "../quantum/sample-outcome";
 import { simulate } from "../quantum/simulate";
@@ -32,7 +33,7 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
   let inspect: number | null = null;
   let lastShot: number | null = null;
   let exploring = !level;
-  let previous: number[] = [];
+  let previous: DensityMatrix | null = null;
 
   function viewStep(step: number | null) {
     inspect = step;
@@ -51,7 +52,8 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
     const final = states[states.length - 1];
     const shown = inspect === null ? final : states[inspect + 1];
     const solved = level !== null && target !== null && isSolved(level, final, target);
-    const used = circuit.playerGates().length;
+    const moves = circuit.playerGates();
+    const used = moves.length;
     if (level && solved) progress.record(level.id, starRating(used, level.solution.length));
 
     const steps = guided ? board.locked.length + used : board.columns;
@@ -86,9 +88,9 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
       previous,
     });
 
-    previous = shown.probabilities();
+    previous = shown;
     const panel = h("div", { class: "board" }, editor, outcomes,
-      level ? levelStatus(level, used, solved, tool) : null,
+      level ? levelStatus(level, moves, solved, tool) : null,
     );
     const tools = h("div", { class: "tools" },
       h("button", {
