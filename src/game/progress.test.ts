@@ -23,6 +23,18 @@ it("keeps the best rating and survives a reload", () => {
   expect(Progress.load(storage).starsFor("1-1")).toBe(2);
 });
 
+it("forgets every rating after a reset, even after a reload", () => {
+  const storage = memoryStorage();
+  const progress = Progress.load(storage);
+  expect(progress.hasStars()).toBe(false);
+  progress.record("1-1", 3);
+  expect(progress.hasStars()).toBe(true);
+  progress.reset();
+  expect(progress.hasStars()).toBe(false);
+  expect(isUnlocked("1-2", progress)).toBe(false);
+  expect(Progress.load(storage).starsFor("1-1")).toBe(0);
+});
+
 it("opens each chapter's first level and the next one after a solve", () => {
   const progress = Progress.load(memoryStorage());
   expect(isUnlocked("1-1", progress)).toBe(true);

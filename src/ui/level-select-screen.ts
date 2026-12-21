@@ -4,11 +4,12 @@ import { isUnlocked } from "../game/is-unlocked";
 import type { Progress } from "../game/progress";
 import { h } from "./h";
 import { icon } from "./icon";
+import { resetProgress } from "./reset-progress";
 import { starText } from "./star-text";
 
 export function levelSelectScreen(progress: Progress): HTMLElement {
   const current = CHAPTERS.find((chapter) => chapter.levels.some((level) => !progress.starsFor(level.id)));
-  return h(
+  const screen = h(
     "main",
     { class: "menu" },
     h("h1", {}, "Puzzles"),
@@ -16,7 +17,18 @@ export function levelSelectScreen(progress: Progress): HTMLElement {
       ? "Start with Flip and Split or try the first puzzle in any chapter."
       : "You solved every puzzle! Try using fewer gates to earn more stars."),
     ...CHAPTERS.map((chapter, i) => chapterSection(chapter, i + 1, progress, chapter === current)),
+    progress.hasStars() && resetProgress(startOver),
   );
+
+  function startOver(): void {
+    progress.reset();
+    const fresh = levelSelectScreen(progress);
+    screen.replaceWith(fresh);
+    fresh.querySelector<HTMLElement>("a.puzzle")?.focus();
+    window.scrollTo(0, 0);
+  }
+
+  return screen;
 }
 
 function chapterSection(chapter: Chapter, number: number, progress: Progress, open: boolean): HTMLElement {

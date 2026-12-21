@@ -28,6 +28,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body, h1, h2, h3, p { margin: 0; }
 button, a, summary { color: inherit; cursor: pointer; font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -107,6 +108,10 @@ summary:focus-visible, .puzzle:focus-visible { outline-offset: -5px; }
 a.puzzle:hover { background: var(--tint); color: var(--accent); }
 summary:hover .chapter-name { color: var(--accent); }
 .stars { white-space: nowrap; color: var(--gold); -webkit-text-stroke: 1px var(--ink); font-size: 21px; letter-spacing: 2px; }
+
+.reset-progress { margin-top: 28px; }
+.reset-progress p { flex-basis: 100%; }
+.reset-progress .actions .danger { background: #b3261e; color: white; }
 
 @media (max-width: 640px) {
   .nav, main { width: calc(100% - 32px); }
