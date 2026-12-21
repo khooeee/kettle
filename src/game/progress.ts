@@ -3,7 +3,7 @@ const KEY = "kettle.progress.v1";
 /** The best star rating for each level, saved in the browser. */
 export class Progress {
   private constructor(
-    private readonly best: Record<string, number>,
+    private best: Record<string, number>,
     private readonly storage: Storage | null,
   ) {}
 
@@ -26,6 +26,16 @@ export class Progress {
     if (stars <= this.starsFor(levelId)) return;
     this.best[levelId] = stars;
     this.storage?.setItem(KEY, JSON.stringify(this.best));
+  }
+
+  hasStars(): boolean {
+    return Object.keys(this.best).length > 0;
+  }
+
+  /** Forgets every rating, here and in the browser. */
+  reset(): void {
+    this.best = {};
+    this.storage?.removeItem(KEY);
   }
 }
 

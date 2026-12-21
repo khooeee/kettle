@@ -21,7 +21,7 @@ Play locally: `npm install`, then `npm run dev`.
 - `src/styles/` contains shared and menu styles, the puzzle layout, the circuit and the chance bars.
 - `src/ui/` builds the screens with plain DOM and SVG helpers.
   - `router.ts` opens the first unfinished puzzle at `#/`. Other routes include `#/puzzles`, `#/level/<id>` and `#/sandbox/<qubits>`.
-  - `level-select-screen.ts` lists chapters, available puzzles and saved stars.
+  - `level-select-screen.ts` lists chapters, available puzzles and saved stars. `reset-progress.ts` erases the stars after a confirmation.
   - `play-screen.ts` manages moves, step inspection, measurements and scoring. Guided levels append moves on one wire after any fixed starting gates. Other boards use the placement grid in `circuit-view.ts`.
   - `outcome-bars.ts` compares the current chances with the goal. `phase-dial.ts` shows changes in arrow direction in Hidden Phase, puzzles requiring phase, Sandbox and Measure and explore.
   - `play-screen.test.ts` uses Happy DOM to exercise the tutorial, saved progress and each solution through the controls.

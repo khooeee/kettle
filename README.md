@@ -11,7 +11,7 @@ The first three puzzles put each move on the line for you. Then you choose where
 3. **Entangle** links two or three qubits with a control dot.
 4. **Measure** explores what happens when you read a qubit partway through.
 
-Kettle saves your stars in your browser and opens the first unfinished puzzle when you return. Use **Puzzles** to pick a chapter or **Sandbox** to try every gate on up to four qubits.
+Kettle saves your stars in your browser and opens the first unfinished puzzle when you return. Use **Puzzles** to pick a chapter or **Sandbox** to try every gate on up to four qubits. To start over, choose **Reset progress** at the bottom of **Puzzles**.
 
 ## Play
 
