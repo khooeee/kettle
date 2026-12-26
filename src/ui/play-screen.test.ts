@@ -141,6 +141,36 @@ it("lets the player build all three steps and rewards the right order", () => {
   expect(screen.querySelector(".turning")?.getAttribute("aria-label")).toBe("Phase 180 degrees");
 });
 
+it("matches each line to its digit and shows what the line gives on its own", () => {
+  const open = (id: string) => {
+    const level = ALL_LEVELS.find((l) => l.id === id)!;
+    return playScreen(level, level, Progress.load(null));
+  };
+  const text = (screen: HTMLElement, selector: string) => Array.from(screen.querySelectorAll(selector), (el) => el.textContent);
+  const colors = (screen: HTMLElement, selector: string) => Array.from(screen.querySelectorAll(selector), (el) => el.getAttribute("style"));
+
+  const screen = open("1-5");
+  expect(text(screen, ".wire .line-label")).toEqual(["A", "B"]);
+  expect(text(screen, ".bars .line-label")).toEqual(["A", "B"]);
+  expect(text(screen, ".bars .digits").slice(1)).toEqual(["00", "01", "10", "11"]);
+  expect(colors(screen, ".digits:nth-of-type(1) .line-label")).toEqual(colors(screen, ".wire .line-label"));
+  expect(colors(screen, ".digit").slice(0, 2)).toEqual(colors(screen, ".wire .line-label"));
+  expect(text(screen, ".reading")).toEqual(["always 0", "always 0"]);
+  button(screen, "Place Flip, step 1, line A").click();
+  button(screen, "Split (H)").click();
+  button(screen, "Place Split, step 1, line B").click();
+  expect(text(screen, ".reading")).toEqual(["always 1", "50/50"]);
+
+  const bell = open("3-1");
+  button(bell, "Place Control, step 2, line A").click();
+  button(bell, "Flip (X)").click();
+  button(bell, "Place Flip, step 2, line B").click();
+  expect(text(bell, ".reading")).toEqual(["50/50", "50/50"]);
+  expect(chances(bell)).toEqual(["50%", "0%", "0%", "50%"]);
+
+  expect(open("2-1").querySelector(".line-label, .digit, .reading")).toBeNull();
+});
+
 it("measures the selected step, clearing previous counts when the view or circuit changes", () => {
   const screen = playScreen(sandboxBoard(1), null, Progress.load(null));
   screen.querySelector<HTMLButtonElement>(".slot.empty")!.click();

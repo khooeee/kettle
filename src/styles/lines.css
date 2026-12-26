@@ -1,0 +1,55 @@
+/* The letters and colors that match each circuit line to its digit in a result. */
+.line-label, .digit {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--ink);
+  background: var(--wire);
+  font: 550 19px var(--display);
+}
+
+.line-label { width: 22px; height: 22px; border-radius: 7px; font-size: 15px; }
+.wire .line-label { margin-right: 4px; }
+.digits { display: inline-flex; gap: 3px; }
+.digits > * { width: 24px; }
+.digit { height: 28px; border-radius: 8px; }
+
+.circuit.labelled {
+  --step: 47px;
+  --row: 54px;
+  --start: 64px;
+  --arrow: 16px;
+  --reading: 62px;
+  grid-template-columns: var(--start) repeat(var(--columns), minmax(var(--step), 1fr)) var(--arrow) var(--reading);
+  min-width: calc(var(--start) + var(--columns) * var(--step) + var(--arrow) + var(--reading));
+}
+
+/* Keeps a focused slot clear of the reading pinned at the right edge. */
+.circuit-scroll:has(.labelled) { scroll-padding-right: 66px; }
+.labelled .wire { grid-column: 1 / -2; }
+.labelled .wire .bit { width: 38px; height: 38px; font-size: 22px; }
+
+/* Spans the whole row so it can stay in view while a wide circuit scrolls under it. */
+.reading {
+  position: sticky;
+  right: 0;
+  justify-self: end;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  width: var(--reading);
+  padding-left: 5px;
+  background: #f4f1ff;
+  font-size: 14px;
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+@media (max-width: 480px) {
+  .circuit.labelled { --step: 41px; --row: 48px; --start: 54px; --arrow: 12px; --reading: 50px; }
+  .wire .line-label { width: 19px; height: 19px; margin-right: 3px; font-size: 13px; }
+  .labelled .wire .bit { width: 32px; min-width: 32px; height: 32px; font-size: 19px; }
+  .reading { padding-left: 3px; font-size: 13px; }
+  .digits > * { width: 20px; }
+  .digit { font-size: 17px; }
+}

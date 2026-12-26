@@ -50,6 +50,12 @@ export class DensityMatrix {
     return Array.from({ length: n }, (_, i) => Math.max(0, this.rho.re[i * n + i]));
   }
 
+  /** The chance that one qubit reads 1, whatever the others read. */
+  chanceOfOne(qubit: number): number {
+    const mask = qubitMask(this.qubits, qubit);
+    return this.probabilities().reduce((sum, p, i) => (i & mask ? sum + p : sum), 0);
+  }
+
   /** 1 for a pure superposition; below 1 once measurement has mixed it. */
   purity(): number {
     let sum = 0;

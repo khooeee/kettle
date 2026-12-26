@@ -4,6 +4,8 @@ A tiny quantum puzzle game. Start with a single quantum bit, press **Flip**, and
 
 The first three puzzles put each move on the line for you. Then you choose where it goes. Match the **Now** and **Goal** columns to solve a puzzle.
 
+With two or more qubits, each line has a letter and color that match its digit in the results. The end of the line shows what that qubit gives on its own.
+
 ## Puzzles
 
 1. **Flip and Split** introduces the X and H gates and superposition.

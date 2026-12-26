@@ -12,8 +12,8 @@ export const ENTANGLE: Chapter = {
       gates: ["C", "X"],
       locked: [at("H", 0, 0)],
       goal: "Make both qubits agree",
-      lesson: "The top qubit is already split. Put a control dot on its line after H, then add a flip directly below the dot.",
-      takeaway: "You made a Bell pair. Each qubit is 50/50, but they always agree. They’re entangled.",
+      lesson: "Line A is already split. Put a control dot on it after H, then add a flip on line B directly below the dot.",
+      takeaway: "You made a Bell pair. Each line is 50/50 on its own, but the two always agree. They’re entangled.",
       solution: [at("C", 0, 1), at("X", 1, 1)],
     },
     {
