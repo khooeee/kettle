@@ -52,6 +52,17 @@ it("starts with one move, saves the win, then resumes at the next unsolved puzzl
   expect(chances(root)).toEqual(["50%", "50%"]);
 });
 
+it("gives a gate's real-world name only in the puzzle that introduces it", () => {
+  const notes = (id: string) => {
+    const level = ALL_LEVELS.find((l) => l.id === id)!;
+    return Array.from(playScreen(level, level, Progress.load(null)).querySelectorAll(".new-gate"), (el) => el.textContent);
+  };
+  expect(notes("1-1")).toEqual(["New: Flip. Its real name is the X gate. It’s also called the NOT gate."]);
+  expect(notes("1-2")).toEqual(["New: Split. Its real name is the Hadamard gate, or H gate for short."]);
+  expect(notes("1-3")).toEqual([]);
+  expect(notes("3-1")[0]).toContain("CNOT gate");
+});
+
 it("can undo a full guided circuit without removing the given gate", () => {
   const level = ALL_LEVELS[2];
   const screen = playScreen(level, level, Progress.load(null));

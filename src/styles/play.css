@@ -116,6 +116,7 @@
 }
 
 .note { font-size: 15px; color: var(--muted); font-weight: 650; }
+.new-gate strong { color: var(--ink); }
 .tools { padding: 24px 10px; }
 .disclosure { gap: 8px; }
 .experiments { display: grid; gap: 18px; padding-top: 12px; }

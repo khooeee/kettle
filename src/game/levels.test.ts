@@ -4,10 +4,18 @@ import { finalState } from "../quantum/final-state";
 import { ALL_LEVELS } from "./all-levels";
 import { isSolved } from "./is-solved";
 import { levelTarget } from "./level-target";
+import { newGates } from "./new-gates";
 
 describe("levels", () => {
   it("have unique ids", () => {
     expect(new Set(ALL_LEVELS.map((l) => l.id)).size).toBe(ALL_LEVELS.length);
+  });
+
+  it("introduce each gate once, in play order", () => {
+    const introductions = ALL_LEVELS.flatMap((level) => newGates(level).map((kind) => [level.id, kind]));
+    expect(introductions).toEqual([
+      ["1-1", "X"], ["1-2", "H"], ["2-1", "Z"], ["2-3", "S"], ["2-5", "T"], ["3-1", "C"], ["4-1", "M"],
+    ]);
   });
 
   it("requires all three moves in the right order to get a certain 1 without X", () => {
