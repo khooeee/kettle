@@ -155,11 +155,11 @@ it("matches each line to its digit and shows what the line gives on its own", ()
   expect(text(screen, ".bars .digits").slice(1)).toEqual(["00", "01", "10", "11"]);
   expect(colors(screen, ".digits:nth-of-type(1) .line-label")).toEqual(colors(screen, ".wire .line-label"));
   expect(colors(screen, ".digit").slice(0, 2)).toEqual(colors(screen, ".wire .line-label"));
-  expect(text(screen, ".reading")).toEqual(["always 0", "always 0"]);
+  expect(text(screen, ".reading")).toEqual(["0", "0"]);
   button(screen, "Place Flip, step 1, line A").click();
   button(screen, "Split (H)").click();
   button(screen, "Place Split, step 1, line B").click();
-  expect(text(screen, ".reading")).toEqual(["always 1", "50/50"]);
+  expect(text(screen, ".reading")).toEqual(["1", "50/50"]);
 
   const bell = open("3-1");
   button(bell, "Place Control, step 2, line A").click();
