@@ -58,7 +58,7 @@
 }
 
 .section-head { justify-content: space-between; min-height: 34px; }
-.quiet, .disclosure {
+.quiet {
   color: var(--muted);
   display: inline-flex;
   gap: 5px;
@@ -81,7 +81,7 @@
 .icon-bulb { fill: var(--gold); }
 .feedback.solved { background: #e3f9ec; justify-content: space-between; font-size: 16px; }
 .feedback h3 { margin-bottom: 5px; }
-.primary, .actions button:not(.quiet), .sizes a {
+.primary, .disclosure, .actions button:not(.quiet), .sizes a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -108,21 +108,21 @@
   color: white;
 }
 
-.primary:hover, .gate-button:not(:disabled):hover, .actions button:not(.quiet):hover, .sizes a:hover {
+.primary:hover, .disclosure:hover, .gate-button:not(:disabled):hover, .actions button:not(.quiet):hover, .sizes a:hover {
   transform: translateY(-2px);
   filter: brightness(1.07);
 }
 
-.primary:active, .gate-button:not(:disabled):active, .actions button:not(.quiet):active, .sizes a:active {
+.primary:active, .disclosure:active, .gate-button:not(:disabled):active, .actions button:not(.quiet):active, .sizes a:active {
   transform: translateY(2px);
   box-shadow: none;
 }
 
 .note { font-size: 15px; color: var(--muted); font-weight: 650; }
 .new-gate strong { color: var(--ink); }
-.tools { padding: 24px 10px; }
-.disclosure { gap: 8px; }
-.experiments { display: grid; gap: 18px; padding-top: 12px; }
+.tools { grid-column: 1 / -1; padding: 18px 32px; border-top: var(--outline); }
+.disclosure { gap: 8px; padding-inline: 16px; }
+.experiments { display: grid; gap: 18px; padding-top: 18px; }
 .actions, .tally { flex-wrap: wrap; }
 .shots > * + * { margin-top: 14px; }
 .tally span { padding-inline: 10px; background: var(--tint); border-radius: 8px; }
@@ -141,7 +141,7 @@
   .intro { margin-inline: 4px; }
   .editor, .outcomes, .sandbox .editor, .sandbox .outcomes { padding: 20px 24px; min-height: auto; gap: 14px; }
   .editor { border-right: 0; border-bottom: var(--outline); }
-  .feedback { padding: 18px 24px; }
+  .feedback, .tools { padding: 18px 24px; }
   .sandbox-intro { flex-wrap: wrap; }
 }
 
@@ -158,5 +158,5 @@
   h2 { font-size: 21px; }
   .feedback, .feedback.solved { font-size: 15px; padding: 16px 18px; gap: 12px; }
   .feedback.solved { flex-direction: column; align-items: stretch; padding-bottom: 21px; }
-  .tools { padding: 18px 4px; }
+  .tools { padding: 16px 18px; }
 }
