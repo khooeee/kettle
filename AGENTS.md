@@ -17,6 +17,7 @@ Play locally: `npm install`, then `npm run dev`.
   - `chapters/`: level data, one file per chapter, listed in `chapters.ts`. Grid puzzles can provide a hint based on the player's moves, as in the first Hidden Phase puzzle.
   - A level's target is whatever its reference solution produces (`level-target.ts`), and par is that solution's gate count.
   - `levels.test.ts` checks that every solution solves its level and that the starting board does not. Run it after editing levels.
+  - `new-gates.ts` finds the gates a level offers for the first time. The puzzle screen gives their real-world names from `gate-style.ts`.
   - `progress.ts` saves stars in localStorage. `is-unlocked.ts` opens each chapter's first level and the next level after a solve.
 - `src/styles/` contains shared and menu styles, the puzzle layout, the circuit and the chance bars.
 - `src/ui/` builds the screens with plain DOM and SVG helpers.

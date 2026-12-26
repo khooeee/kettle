@@ -17,7 +17,7 @@ export const FLIP_AND_SPLIT: Chapter = {
       },
       goal: "Flip a 0 into a 1",
       lesson: "Meet your first quantum bit, or qubit. When you read it, you get a 0 or a 1. This one starts at 0.",
-      takeaway: "You used an X gate! It swaps 0 and 1, so now you’ll get 1 every time.",
+      takeaway: "You used an X gate, also called a NOT gate! It swaps 0 and 1, so now you’ll get 1 every time.",
       solution: [at("X", 0, 0)],
     },
     {
@@ -27,7 +27,7 @@ export const FLIP_AND_SPLIT: Chapter = {
       gates: ["X", "H"],
       locked: [],
       guided: {
-        hint: "Try the new H gate, called Hadamard. Press Split to use it.",
+        hint: "Press Split to try the new gate.",
         retry: "Flip swaps 0 and 1. Try Split to give both a chance.",
       },
       goal: "Make it 50/50",

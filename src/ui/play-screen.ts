@@ -3,6 +3,7 @@ import { HIDDEN_PHASE } from "../game/chapters/hidden-phase";
 import { isSolved } from "../game/is-solved";
 import type { Level } from "../game/level";
 import { levelTarget } from "../game/level-target";
+import { newGates } from "../game/new-gates";
 import type { Progress } from "../game/progress";
 import { starRating } from "../game/star-rating";
 import { Circuit } from "../quantum/circuit";
@@ -25,6 +26,7 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
   const root = h("main", { class: level ? "play" : "play sandbox" }, screenHeader(level, board.qubits), game);
   const guided = !!level?.guided;
   const target = level ? levelTarget(level) : null;
+  const introduced = level ? newGates(level) : [];
   const start = Circuit.build(board.qubits, board.columns, board.locked);
   const tally = new Array<number>(1 << board.qubits).fill(0);
 
@@ -76,8 +78,10 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
         onSlot: (col, q) => edit(circuit.cell(col, q) ? circuit.remove(col, q) : circuit.place(col, q, tool)),
       }),
       palette,
+      ...introduced.map((kind) => h("p", { class: "note new-gate" },
+        h("strong", {}, `New: ${GATE_STYLE[kind].name}. `), GATE_STYLE[kind].realName)),
       !guided ? h("p", { class: "note" }, "Pick a gate, then tap a +. Steps run left to right. Tap a gate you placed to remove it.") : null,
-      !level ? h("p", { class: "note" }, GATE_STYLE[tool].about) : null,
+      !level ? h("p", { class: "note" }, `${GATE_STYLE[tool].about} ${GATE_STYLE[tool].realName}`) : null,
     );
     const outcomes = outcomeBars(shown, {
       target: inspect === null ? target : null,
