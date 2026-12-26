@@ -8,9 +8,10 @@
 
 .circuit {
   --step: 54px;
+  --row: var(--step);
   display: grid;
   grid-template-columns: 44px repeat(var(--columns), minmax(var(--step), 1fr)) 22px;
-  grid-template-rows: repeat(var(--wires), var(--step));
+  grid-template-rows: repeat(var(--wires), var(--row));
   min-width: calc(66px + var(--columns) * var(--step));
   align-items: center;
   justify-items: center;
@@ -54,7 +55,7 @@
 
 .link {
   width: 3px;
-  height: calc(100% - var(--step));
+  height: calc(100% - var(--row));
   background: var(--ink);
 }
 

@@ -32,6 +32,9 @@
   overflow: hidden;
 }
 
+/* Labelled lines need more room than the chart beside them. */
+.board:has(.labelled) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+
 .editor, .outcomes {
   padding: 30px clamp(22px, 3.3vw, 38px) 34px;
   min-height: 288px;
@@ -129,8 +132,8 @@
 .sandbox .editor, .sandbox .outcomes { padding: 24px; }
 
 @media (max-width: 960px) {
-  .sandbox .board { grid-template-columns: minmax(0, 1fr); }
-  .sandbox .editor { border-right: 0; border-bottom: var(--outline); }
+  .sandbox .board, .board:has(.labelled) { grid-template-columns: minmax(0, 1fr); }
+  .sandbox .editor, .board:has(.labelled) .editor { border-right: 0; border-bottom: var(--outline); }
 }
 
 @media (max-width: 800px) {

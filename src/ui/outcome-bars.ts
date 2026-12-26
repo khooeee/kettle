@@ -2,7 +2,10 @@ import { basisLabel } from "../quantum/basis-label";
 import type { DensityMatrix } from "../quantum/density-matrix";
 import { h } from "./h";
 import { icon } from "./icon";
+import { lineLabel } from "./line-label";
+import { percent } from "./percent";
 import { phaseDial } from "./phase-dial";
+import { resultDigits } from "./result-digits";
 
 interface Options {
   target: DensityMatrix | null;
@@ -21,6 +24,7 @@ export function outcomeBars(state: DensityMatrix, options: Options): HTMLElement
   const previousAmps = amps ? options.previous?.amplitudes() : null;
   const goal = target?.probabilities();
   const goalAmps = matchPhase ? target?.amplitudes() : null;
+  const labelled = state.qubits > 1;
   const columns = `max-content minmax(32px, 1fr) max-content${amps ? " auto" : ""}${goal ? " auto" : ""}`;
   return h(
     "section",
@@ -32,12 +36,14 @@ export function outcomeBars(state: DensityMatrix, options: Options): HTMLElement
     h(
       "div",
       { class: "bars", style: `grid-template-columns:${columns}` },
-      h("span", { class: "result-heading" }, "Result"),
+      ...labelled
+        ? [h("span", { class: "digits" }, ...Array.from({ length: state.qubits }, (_, q) => lineLabel(q))), h("span")]
+        : [h("span", { class: "result-heading" }, "Result")],
       h("span", {}, "Now"),
       amps ? h("span", {}, "Phase") : null,
       goal ? h("span", { class: "goal-heading" }, icon("target", 16), "Goal") : null,
       ...probs.flatMap((p, i) => [
-        h("span", { class: "bit" }, basisLabel(i, state.qubits)),
+        labelled ? resultDigits(i, state.qubits) : h("span", { class: "bit" }, basisLabel(i, state.qubits)),
         h("div", { class: "track" }, h("div", {
           class: "fill",
           style: `--from:${percent(previousProbs?.[i] ?? p)};width:${percent(p)}`,
@@ -49,8 +55,4 @@ export function outcomeBars(state: DensityMatrix, options: Options): HTMLElement
     ),
     showPhase && !amps ? h("p", { class: "note" }, "Reading a qubit mixed the possible results. No single set of arrows describes them.") : null,
   );
-}
-
-function percent(p: number): string {
-  return `${Math.round(p * 1000) / 10}%`;
 }

@@ -34,7 +34,7 @@ export const MEASURE: Chapter = {
       gates: ["C", "X"],
       locked: [at("H", 0, 0), at("M", 0, 1)],
       goal: "Copy the first result",
-      lesson: "The top qubit has already been read. Make the bottom qubit agree with it so you always get 00 or 11.",
+      lesson: "Line A has already been read. Make line B agree with it so you always get 00 or 11.",
       takeaway: "These odds look like a Bell pair. Here you copied a result that was already settled, so there’s no entanglement.",
       solution: [at("C", 0, 2), at("X", 1, 2)],
     },

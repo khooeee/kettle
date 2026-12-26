@@ -74,7 +74,7 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
         }, icon("reset", 16), guided ? "Undo" : "Reset") : null,
       ),
       circuitView(circuit, {
-        guided, steps, tool, inspect,
+        guided, steps, tool, inspect, end: final,
         onSlot: (col, q) => edit(circuit.cell(col, q) ? circuit.remove(col, q) : circuit.place(col, q, tool)),
       }),
       palette,
