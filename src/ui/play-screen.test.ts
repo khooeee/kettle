@@ -33,6 +33,7 @@ it("starts with one move, saves the win, then resumes at the next unsolved puzzl
   expect(document.activeElement).toBe(button(root, "Flip (X)"));
   expect(chances(root)).toEqual(["0%", "100%"]);
   expect(root.querySelector(".primary")?.getAttribute("href")).toBe("#/level/1-2");
+  expect(Array.from(root.querySelector(".board")!.children, (el) => el.className)).toEqual(["editor", "outcomes", "tools", "feedback solved"]);
   expect(Progress.load().starsFor("1-1")).toBe(3);
 
   function visit(route: string) {

@@ -93,9 +93,6 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
     });
 
     previous = shown;
-    const panel = h("div", { class: "board" }, editor, outcomes,
-      level ? levelStatus(level, moves, solved, tool) : null,
-    );
     const tools = h("div", { class: "tools" },
       h("button", {
         id: "explore", class: "disclosure", "aria-expanded": String(exploring),
@@ -127,11 +124,17 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
       ) : null,
     );
 
+    // Guided puzzles start with a single choice, so measuring waits for the first move.
+    const showTools = !guided || exploring || used > 0;
+    const panel = h("div", { class: "board" }, editor, outcomes,
+      showTools && tools,
+      level ? levelStatus(level, moves, solved, tool) : null,
+    );
+
     // Preserve keyboard focus and the position of wide circuits across moves.
     const focused = game.contains(document.activeElement) ? document.activeElement?.id : null;
     const scroll = game.querySelector(".circuit-scroll")?.scrollLeft ?? 0;
     game.replaceChildren(panel);
-    if (!guided || exploring || used > 0) game.append(tools);
     editor.querySelector(".circuit-scroll")!.scrollLeft = scroll;
     if (focused) {
       const next = game.querySelector<HTMLElement>(`#${focused}:not(:disabled)`)
