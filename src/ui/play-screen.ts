@@ -18,12 +18,19 @@ import { h } from "./h";
 import { icon } from "./icon";
 import { levelStatus } from "./level-status";
 import { outcomeBars } from "./outcome-bars";
+import { phasePrimer } from "./phase-primer";
 import { screenHeader } from "./screen-header";
 import { shotControls } from "./shot-controls";
 
 export function playScreen(board: Board, level: Level | null, progress: Progress): HTMLElement {
   const game = h("div", { class: "game" });
-  const root = h("main", { class: level ? "play" : "play sandbox" }, screenHeader(level, board.qubits), game);
+  const aboutPhase = !!level && (!!level.matchPhase || HIDDEN_PHASE.levels.includes(level));
+  const root = h("main", { class: level ? "play" : "play sandbox" },
+    screenHeader(level, board.qubits),
+    // Open it where phase first appears, then keep it handy.
+    aboutPhase && phasePrimer(level === HIDDEN_PHASE.levels[0]),
+    game,
+  );
   const guided = !!level?.guided;
   const target = level ? levelTarget(level) : null;
   const introduced = level ? newGates(level) : [];
@@ -88,7 +95,7 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
       inspect,
       onEnd: () => viewStep(null),
       matchPhase: !!level?.matchPhase,
-      showPhase: !level || !!level.matchPhase || HIDDEN_PHASE.levels.includes(level) || exploring,
+      showPhase: !level || aboutPhase || exploring,
       previous,
     });
 
