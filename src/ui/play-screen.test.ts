@@ -101,6 +101,26 @@ it("teaches a phase flip by turning only the arrow for 1 while the odds stay equ
   expect(screen.querySelector(".solved")?.textContent).toContain("right to left");
 });
 
+it("explains phase where it first appears and keeps the explanation handy afterwards", () => {
+  const open = (id: string) => {
+    const level = ALL_LEVELS.find((l) => l.id === id)!;
+    return playScreen(level, level, Progress.load(null));
+  };
+  const primer = (screen: HTMLElement) => screen.querySelector<HTMLDetailsElement>(".primer");
+
+  const first = open("2-1");
+  expect(primer(first)?.open).toBe(true);
+  expect(primer(first)?.textContent).toContain("cancel out");
+  primer(first)!.open = false;
+  button(first, "Place Split, step 1, line 1").click();
+  expect(primer(first)?.open).toBe(false);
+
+  expect(primer(open("2-2"))?.open).toBe(false);
+  expect(primer(open("3-3"))?.open).toBe(false);
+  expect(primer(open("1-3"))).toBeNull();
+  expect(primer(open("3-1"))).toBeNull();
+});
+
 it("explains why Z before a split has no visible effect", () => {
   const level = ALL_LEVELS.find((l) => l.id === "2-1")!;
   const screen = playScreen(level, level, Progress.load(null));

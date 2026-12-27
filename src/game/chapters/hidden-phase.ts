@@ -15,7 +15,7 @@ export const HIDDEN_PHASE: Chapter = {
       locked: [],
       matchPhase: true,
       goal: "Flip the arrow for 1",
-      lesson: "Each arrow’s direction shows its phase. Phase flip (Z) turns the arrow for 1 halfway around. The chances stay the same.",
+      lesson: "So far you’ve only changed the chances. Phase flip (Z) changes something they don’t show: the phase.",
       hint(moves) {
         if (!moves.length) return "Start with Split (H) in the first spot. Which way do the two arrows point?";
         const splits = moves.filter((move) => move.kind === "H");
@@ -25,7 +25,7 @@ export const HIDDEN_PHASE: Chapter = {
         if (moves.length === this.columns) return "Two phase flips undo each other. Try removing one.";
         return "After Split, both arrows point right. Place Phase flip (Z) in the next spot and watch the arrow for 1.";
       },
-      takeaway: "Z turned the arrow for 1 from right to left. Both chances stayed at 50%.",
+      takeaway: "Z turned the arrow for 1 from right to left. Both chances stayed at 50%, so measuring now can’t show the difference.",
       solution: [at("H", 0, 0), at("Z", 0, 1)],
     },
     {
