@@ -2,6 +2,8 @@
 
 A tiny quantum puzzle game. Start with a single quantum bit, press **Flip**, and watch the chance of getting a 1 jump from 0% to 100%.
 
+<img src="docs/screenshot.png" width="720" alt="Puzzle 11, Make both qubits agree: a two-qubit circuit beside the current and goal chances of each result">
+
 The first three puzzles put each move on the line for you. Then you choose where it goes. Match the **Now** and **Goal** columns to solve a puzzle.
 
 With two or more qubits, each line has a letter and color that match its digit in the results. The end of the line shows what that qubit gives on its own.
