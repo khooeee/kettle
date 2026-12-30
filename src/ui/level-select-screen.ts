@@ -8,15 +8,15 @@ import { resetProgress } from "./reset-progress";
 import { starText } from "./star-text";
 
 export function levelSelectScreen(progress: Progress): HTMLElement {
-  const current = CHAPTERS.find((chapter) => chapter.levels.some((level) => !progress.starsFor(level.id)));
+  const unfinished = CHAPTERS.some((chapter) => chapter.levels.some((level) => !progress.starsFor(level.id)));
   const screen = h(
     "main",
     { class: "menu" },
     h("h1", {}, "Puzzles"),
-    h("p", { class: "lesson" }, current
+    h("p", { class: "lesson" }, unfinished
       ? "Start with Flip and Split or try the first puzzle in any chapter."
       : "You solved every puzzle! Try using fewer gates to earn more stars."),
-    ...CHAPTERS.map((chapter, i) => chapterSection(chapter, i + 1, progress, chapter === current)),
+    ...CHAPTERS.map((chapter, i) => chapterSection(chapter, i + 1, progress)),
     progress.hasStars() && resetProgress(startOver),
   );
 
@@ -31,16 +31,15 @@ export function levelSelectScreen(progress: Progress): HTMLElement {
   return screen;
 }
 
-function chapterSection(chapter: Chapter, number: number, progress: Progress, open: boolean): HTMLElement {
+function chapterSection(chapter: Chapter, number: number, progress: Progress): HTMLElement {
   const count = chapter.levels.filter((level) => progress.starsFor(level.id)).length;
   return h(
-    "details",
-    { class: "chapter", open },
-    h("summary", {},
+    "section",
+    { class: "chapter" },
+    h("div", { class: "chapter-head" },
       h("span", { class: "chapter-no" }, number),
-      h("span", { class: "chapter-name" }, chapter.title),
+      h("h2", { class: "chapter-name" }, chapter.title),
       h("span", { class: "chapter-count" }, `${count} / ${chapter.levels.length}`),
-      icon("down"),
     ),
     h("p", { class: "blurb" }, chapter.blurb),
     ...chapter.levels.map((level) => {

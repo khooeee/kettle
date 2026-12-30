@@ -78,7 +78,7 @@ main { padding-block: clamp(30px, 6vh, 84px) 64px; }
   overflow: hidden;
 }
 
-.chapter summary, .puzzle {
+.chapter-head, .puzzle {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -88,7 +88,7 @@ main { padding-block: clamp(30px, 6vh, 84px) 64px; }
 
 summary::-webkit-details-marker { display: none; }
 summary:focus-visible, .puzzle:focus-visible { outline-offset: -5px; }
-.chapter[open] .icon-down, .disclosure[aria-expanded="true"] .icon-down { transform: rotate(180deg); }
+.disclosure[aria-expanded="true"] .icon-down { transform: rotate(180deg); }
 .chapter-no {
   background: var(--gold);
   width: 34px;
@@ -105,7 +105,6 @@ summary:focus-visible, .puzzle:focus-visible { outline-offset: -5px; }
 .blurb { padding: 0 22px 16px; font-size: 15px; }
 .puzzle { border-top: 1px solid var(--line); justify-content: space-between; }
 a.puzzle:hover { background: var(--tint); color: var(--accent); }
-summary:hover .chapter-name { color: var(--accent); }
 .stars { white-space: nowrap; color: var(--gold); -webkit-text-stroke: 1px var(--ink); font-size: 21px; letter-spacing: 2px; }
 
 .reset-progress { margin-top: 28px; }
@@ -120,7 +119,7 @@ summary:hover .chapter-name { color: var(--accent); }
   .brand svg { width: 30px; }
   main, .menu { padding-top: 18px; }
   .lesson { margin-top: 10px; font-size: 16px; }
-  .chapter summary, .puzzle { gap: 8px; padding: 14px; }
+  .chapter-head, .puzzle { gap: 8px; padding: 14px; }
   .chapter-name { font-size: 20px; }
   .chapter-count { font-size: 14px; }
   .blurb { padding-inline: 14px; }
