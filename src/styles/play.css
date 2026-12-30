@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  margin: 0 12px 32px;
+  margin: 0 0 32px;
 }
 
 .eyebrow {
@@ -15,7 +15,7 @@
   margin-bottom: 10px;
 }
 
-.mascot { width: 24%; height: auto; margin-right: 12px; }
+.mascot { width: min(24%, 215px); height: auto; margin-right: 12px; }
 .play:has(.solved) .mascot { animation: hop 0.45s ease-in-out; }
 @keyframes hop {
   40% { transform: translateY(-10px) rotate(6deg); }
@@ -134,7 +134,7 @@
 .tally span { padding-inline: 10px; background: var(--tint); border-radius: 8px; }
 .solved .shots { margin-top: 14px; }
 .solved .tally span { background: white; }
-.sandbox { width: min(100% - 56px, 1090px); padding-top: 20px; }
+.sandbox { padding-top: 20px; }
 .sandbox .board { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
 .sandbox .editor { justify-content: flex-start; }
 .sandbox .editor, .sandbox .outcomes { padding: 24px; }
@@ -146,7 +146,6 @@
 
 @media (max-width: 800px) {
   .board { grid-template-columns: minmax(0, 1fr); border-radius: 21px; box-shadow: 0 4px var(--ink); }
-  .intro { margin-inline: 4px; }
   .editor, .outcomes, .sandbox .editor, .sandbox .outcomes { padding: 20px 24px; min-height: auto; gap: 14px; }
   .editor { border-right: 0; border-bottom: var(--outline); }
   .feedback, .tools { padding: 18px 24px; }
@@ -154,7 +153,6 @@
 }
 
 @media (max-width: 640px) {
-  .sandbox { width: calc(100% - 32px); }
   .intro { display: grid; grid-template-columns: 1fr 25%; gap: 0 8px; margin-bottom: 22px; }
   .intro:not(.sandbox-intro) > div { display: contents; }
   .intro h1, .eyebrow { grid-column: 1; }

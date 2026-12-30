@@ -42,7 +42,7 @@ h3 { font-size: 21px; }
 strong { font-weight: 850; }
 
 .nav, main {
-  width: min(100% - 56px, 920px);
+  width: min(100% - 56px, 1090px);
   margin-inline: auto;
 }
 
@@ -50,7 +50,6 @@ strong { font-weight: 850; }
   display: flex;
   align-items: center;
   gap: 28px;
-  width: min(100% - 56px, 1090px);
   padding-block: 24px;
 }
 
@@ -68,7 +67,7 @@ strong { font-weight: 850; }
 
 main { padding-block: clamp(30px, 6vh, 84px) 64px; }
 .lesson { font-size: 19px; max-width: 53ch; margin-top: 14px; color: #514d65; text-wrap: pretty; }
-.menu { max-width: 710px; padding-top: 24px; }
+.menu { padding-top: 24px; }
 .menu .lesson { margin-bottom: 30px; }
 .chapter {
   margin-block: 16px;
