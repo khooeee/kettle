@@ -12,6 +12,7 @@ import type { GateKind } from "../quantum/gate-kind";
 import { sampleOutcome } from "../quantum/sample-outcome";
 import { simulate } from "../quantum/simulate";
 import { circuitView } from "./circuit-view";
+import { explorePanel } from "./explore-panel";
 import { gatePalette } from "./gate-palette";
 import { GATE_STYLE } from "./gate-style";
 import { h } from "./h";
@@ -41,7 +42,7 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
   let tool: GateKind = board.gates[0];
   let inspect: number | null = null;
   let lastShot: number | null = null;
-  let exploring = !level;
+  let exploring = true;
   let phaseHelpOpen = false;
   let previous: DensityMatrix | null = null;
 
@@ -94,47 +95,35 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
       inspect,
       onEnd: () => viewStep(null),
       matchPhase: !!level?.matchPhase,
-      showPhase: !level || aboutPhase || exploring,
+      showPhase: !level || aboutPhase,
       previous,
     });
 
     previous = shown;
-    const tools = h("div", { class: "tools" },
-      h("button", {
-        id: "explore", class: "disclosure", "aria-expanded": String(exploring),
-        onclick: () => {
+    const shots = () => shotControls({
+      qubits: board.qubits,
+      tally,
+      lastShot,
+      onShoot: (times) => {
+        const probs = shown.probabilities();
+        for (let i = 0; i < times; i++) tally[(lastShot = sampleOutcome(probs))]++;
+        render();
+      },
+      onClear: () => viewStep(inspect),
+    });
+
+    const panel = h("div", { class: "board" }, editor, outcomes,
+      !level && explorePanel({
+        open: exploring, steps, inspect,
+        shots: shots(),
+        onToggle: () => {
           exploring = !exploring;
           if (!exploring && inspect !== null) viewStep(null);
           else render();
         },
-      }, "Measure and explore", icon("down", 18)),
-      exploring ? h("div", { class: "experiments" },
-        shotControls({
-          qubits: board.qubits,
-          tally,
-          lastShot,
-          onShoot: (times) => {
-            const probs = shown.probabilities();
-            for (let i = 0; i < times; i++) tally[(lastShot = sampleOutcome(probs))]++;
-            render();
-          },
-          onClear: () => viewStep(inspect),
-        }),
-        steps > 1 ? h("div", { class: "actions" },
-          "View after step",
-          ...Array.from({ length: steps - 1 }, (_, i) =>
-            h("button", { id: `step-${i}`, "aria-pressed": String(inspect === i), onclick: () => viewStep(i) }, i + 1)),
-          h("button", { id: "end", "aria-pressed": String(inspect === null), onclick: () => viewStep(null) }, "End"),
-        ) : null,
-        h("p", { class: "note" }, "The arrows show phase. Their directions affect how the chances change when another gate combines paths."),
-      ) : null,
-    );
-
-    // Guided puzzles start with a single choice, so measuring waits for the first move.
-    const showTools = !guided || exploring || used > 0;
-    const panel = h("div", { class: "board" }, editor, outcomes,
-      showTools && tools,
-      level && (solved ? solvedMessage(level, used) : lightbulb({
+        onView: viewStep,
+      }),
+      level && (solved ? solvedMessage(level, used, level.tryMeasuring ? shots() : null) : lightbulb({
         level, moves, tool,
         knowsPlacing: knowsPlacing(progress),
         phaseHelp: aboutPhase && !phaseLesson

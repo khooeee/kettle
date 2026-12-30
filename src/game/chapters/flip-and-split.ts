@@ -32,7 +32,8 @@ export const FLIP_AND_SPLIT: Chapter = {
       },
       goal: "Make it 50/50",
       lesson: "Can you make 0 and 1 equally likely? Each time you read the qubit, you’ll still get just one answer.",
-      takeaway: "The Hadamard gate split the chances. That’s called superposition. Try measuring a few times to see both results.",
+      takeaway: "The Hadamard gate split the chances. That’s called superposition. Measuring a real qubit never shows you 50/50, just a 0 or a 1. Try it a few times.",
+      tryMeasuring: true,
       solution: [at("H", 0, 0)],
     },
     {

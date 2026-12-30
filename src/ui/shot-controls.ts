@@ -9,11 +9,11 @@ interface Options {
   onClear: () => void;
 }
 
+/** Buttons that measure the circuit, with a running count of the results. */
 export function shotControls({ qubits, tally, lastShot, onShoot, onClear }: Options): HTMLElement {
   return h(
     "section",
     { class: "shots" },
-    h("p", {}, "Each run gives one result. Run it many times to compare your counts with the chances above."),
     h("div", { class: "actions" },
       h("button", { id: "once", onclick: () => onShoot(1) }, "Measure once"),
       h("button", { id: "hundred", onclick: () => onShoot(100) }, "Measure 100×"),

@@ -23,9 +23,10 @@ Play locally: `npm install`, then `npm run dev`.
 - `src/ui/` builds the screens with plain DOM and SVG helpers.
   - `router.ts` opens the first unfinished puzzle at `#/`. Other routes include `#/puzzles`, `#/level/<id>` and `#/sandbox/<qubits>`.
   - `level-select-screen.ts` lists chapters, available puzzles and saved stars. `reset-progress.ts` erases the stars after a confirmation.
-  - `play-screen.ts` manages moves, step inspection, measurements and scoring. Measure and explore opens inside the board, above the lightbulb or solved message. Guided levels append moves on one wire after any fixed starting gates. Other boards use the placement grid in `circuit-view.ts`.
+  - `play-screen.ts` manages moves, step inspection, measurements and scoring. Guided levels append moves on one wire after any fixed starting gates. Other boards use the placement grid in `circuit-view.ts`.
+  - `explore-panel.ts` is Measure and explore, which only the Sandbox has. A puzzle marked `tryMeasuring` puts the measuring buttons (`shot-controls.ts`) in its solved message instead.
   - Puzzle text has two places: the problem in `screen-header.ts` and help in `lightbulb.ts`, which shows one message at a time for the next move. `solved-message.ts` replaces the lightbulb after a win.
   - `phase-explanation.ts` explains phase with waves. `phase-primer.ts` shows it above the board in the first Hidden Phase puzzle. The lightbulb links to it in the other puzzles about phase.
   - `line-style.ts` holds the letter and color that match a circuit line to its result digit. They appear only with two or more qubits. `line-reading.ts` words what each line gives on its own.
-  - `outcome-bars.ts` compares the current chances with the goal. `phase-dial.ts` shows changes in arrow direction in Hidden Phase, puzzles requiring phase, Sandbox and Measure and explore.
+  - `outcome-bars.ts` compares the current chances with the goal. `phase-dial.ts` shows changes in arrow direction in Hidden Phase, puzzles requiring phase and Sandbox.
   - `play-screen.test.ts` uses Happy DOM to exercise the tutorial, saved progress and each solution through the controls.

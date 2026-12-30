@@ -33,7 +33,7 @@ it("starts with one move, saves the win, then resumes at the next unsolved puzzl
   expect(document.activeElement).toBe(button(root, "Flip (X)"));
   expect(chances(root)).toEqual(["0%", "100%"]);
   expect(root.querySelector(".primary")?.getAttribute("href")).toBe("#/level/1-2");
-  expect(Array.from(root.querySelector(".board")!.children, (el) => el.className)).toEqual(["editor", "outcomes", "tools", "feedback solved"]);
+  expect(Array.from(root.querySelector(".board")!.children, (el) => el.className)).toEqual(["editor", "outcomes", "feedback solved"]);
   expect(Progress.load().starsFor("1-1")).toBe(3);
 
   function visit(route: string) {
@@ -123,12 +123,41 @@ it("lets the player build all three steps and rewards the right order", () => {
   button(screen, "Place Split, step 3, line 1").click();
   expect(chances(screen)).toEqual(["0%", "100%"]);
   expect(progress.starsFor(level.id)).toBe(3);
-  button(screen, "Measure and explore").click();
+});
+
+it("shows the phase after each step in the sandbox", () => {
+  const screen = playScreen(sandboxBoard(1), null, Progress.load(null));
+  button(screen, "Place Split, step 1, line 1").click();
+  button(screen, "Place Split, step 3, line 1").click();
+  button(screen, "Phase flip (Z)").click();
+  button(screen, "Place Phase flip, step 2, line 1").click();
+  expect(chances(screen)).toEqual(["0%", "100%"]);
   button(screen, "1").click();
   expect(chances(screen)).toEqual(["50%", "50%"]);
   button(screen, "2").click();
   expect(chances(screen)).toEqual(["50%", "50%"]);
   expect(screen.querySelector(".turning")?.getAttribute("aria-label")).toBe("Phase 180 degrees");
+  button(screen, "Measure and explore").click();
+  expect(screen.querySelector(".shots")).toBeNull();
+  expect(chances(screen)).toEqual(["0%", "100%"]);
+});
+
+it("lets the player measure from the solved message, starting over when the circuit changes", () => {
+  const level = ALL_LEVELS.find((l) => l.id === "1-2")!;
+  const screen = playScreen(level, level, Progress.load(null));
+  document.body.append(screen);
+  expect(screen.querySelector(".shots")).toBeNull();
+  button(screen, "Split (H)").click();
+  button(screen, "Measure once").focus();
+  button(screen, "Measure once").click();
+  expect(document.activeElement).toBe(button(screen, "Measure once"));
+  button(screen, "Measure 100×").click();
+  expect(screen.querySelector(".solved .tally")?.textContent).toMatch(/Last result was [01]\./);
+  expect(chances(screen)).toEqual(["50%", "50%"]);
+  button(screen, "Undo").click();
+  expect(screen.querySelector(".shots")).toBeNull();
+  button(screen, "Split (H)").click();
+  expect(screen.querySelector(".tally")).toBeNull();
 });
 
 it("matches each line to its digit and shows what the line gives on its own", () => {
@@ -197,4 +226,6 @@ it.each(ALL_LEVELS)("can solve $id with the visible controls", (level) => {
   }
   expect(screen.querySelector(".solved")?.textContent).toContain(level.takeaway);
   expect(progress.starsFor(level.id)).toBe(3);
+  expect(screen.querySelector("#explore")).toBeNull();
+  expect(screen.querySelectorAll(".solved .shots")).toHaveLength(level.id === "1-2" ? 1 : 0);
 });
