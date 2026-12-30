@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, it } from "vitest";
 import { ALL_LEVELS } from "../game/all-levels";
+import { CHAPTERS } from "../game/chapters";
 import { Progress } from "../game/progress";
 import { sandboxBoard } from "../game/sandbox-board";
 import { playScreen } from "./play-screen";
@@ -42,7 +43,7 @@ it("starts with one move, saves the win, then resumes at the next unsolved puzzl
   }
 
   visit("#/puzzles");
-  expect(root.querySelectorAll(".chapter[open]")).toHaveLength(1);
+  expect(root.querySelectorAll(".chapter")).toHaveLength(CHAPTERS.length);
   expect(root.querySelector('a[href="#/level/1-3"]')).toBeNull();
   expect(root.querySelector('a[href="#/level/3-1"]')).not.toBeNull();
   visit("#/level/1-3");

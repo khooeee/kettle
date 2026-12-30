@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, it } from "vitest";
+import { ALL_LEVELS } from "../game/all-levels";
 import { Progress } from "../game/progress";
 import { levelSelectScreen } from "./level-select-screen";
 
@@ -13,6 +14,12 @@ function button(label: string): HTMLButtonElement {
   if (!match) throw new Error(`Missing button ${label}`);
   return match;
 }
+
+it("lists every puzzle without anything to open or close", () => {
+  document.body.append(levelSelectScreen(Progress.load()));
+  expect(document.querySelectorAll(".puzzle")).toHaveLength(ALL_LEVELS.length);
+  expect(document.querySelector("details, button")).toBeNull();
+});
 
 it("hides the reset until there is something to erase", () => {
   document.body.append(levelSelectScreen(Progress.load()));
