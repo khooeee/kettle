@@ -60,7 +60,7 @@ export const FLIP_AND_SPLIT: Chapter = {
       goal: "Give each result a 25% chance",
       lesson: "Now you have two qubits, one on line A and one on line B. Make all four results equally likely.",
       hint: (moves) => moves.length ? "Line A gives the first digit of each result. Line B gives the second." : undefined,
-      takeaway: "Each qubit is split evenly. Together they give four equally likely results.",
+      takeaway: "Each line is now like its own coin flip. Line A gives 0 half the time. In half of those, line B gives 0 too, so 00 comes up 25% of the time. The same goes for 01, 10 and 11.",
       solution: [at("H", 0, 0), at("H", 1, 0)],
     },
     {
