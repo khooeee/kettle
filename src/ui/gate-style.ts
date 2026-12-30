@@ -13,7 +13,7 @@ export const GATE_STYLE: Record<GateKind, GateStyle> = {
   X: {
     name: "Flip", symbol: "X", color: "#6346cc",
     about: "Swap 0 and 1.",
-    realName: "Its real name is the X gate. It’s also called the NOT gate.",
+    realName: "Its real name is the X gate, also called the NOT gate.",
   },
   H: {
     name: "Split", symbol: "H", color: "#16706e",
@@ -48,6 +48,6 @@ export const GATE_STYLE: Record<GateKind, GateStyle> = {
   M: {
     name: "Measure", symbol: "M", color: "#38608a",
     about: "Read this qubit here. The chart combines all possible readings.",
-    realName: "Its real name is measurement. It isn’t technically a gate, because it can’t be undone.",
+    realName: "Its real name is measurement, which isn’t technically a gate because it can’t be undone.",
   },
 };

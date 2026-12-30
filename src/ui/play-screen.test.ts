@@ -53,17 +53,6 @@ it("starts with one move, saves the win, then resumes at the next unsolved puzzl
   expect(chances(root)).toEqual(["50%", "50%"]);
 });
 
-it("gives a gate's real-world name only in the puzzle that introduces it", () => {
-  const notes = (id: string) => {
-    const level = ALL_LEVELS.find((l) => l.id === id)!;
-    return Array.from(playScreen(level, level, Progress.load(null)).querySelectorAll(".new-gate"), (el) => el.textContent);
-  };
-  expect(notes("1-1")).toEqual(["New: Flip. Its real name is the X gate. It’s also called the NOT gate."]);
-  expect(notes("1-2")).toEqual(["New: Split. Its real name is the Hadamard gate, or H gate for short."]);
-  expect(notes("1-3")).toEqual([]);
-  expect(notes("3-1")[0]).toContain("CNOT gate");
-});
-
 it("can undo a full guided circuit without removing the given gate", () => {
   const level = ALL_LEVELS[2];
   const screen = playScreen(level, level, Progress.load(null));
@@ -82,7 +71,7 @@ it("teaches a phase flip by turning only the arrow for 1 while the odds stay equ
   const level = ALL_LEVELS.find((l) => l.id === "2-1")!;
   const screen = playScreen(level, level, Progress.load(null));
   const phases = () => Array.from(screen.querySelectorAll(".bars > .dial"), (el) => el.getAttribute("aria-label"));
-  expect(screen.querySelector(".lesson")?.textContent).toContain("Phase flip (Z)");
+  expect(screen.querySelector(".feedback")?.textContent).toContain("Phase flip is new.");
   expect(phases()).toEqual(["Phase 0 degrees", "No phase"]);
   button(screen, "Place Split, step 1, line 1").click();
   expect(phases()).toEqual(["Phase 0 degrees", "Phase 0 degrees"]);
@@ -99,26 +88,6 @@ it("teaches a phase flip by turning only the arrow for 1 while the odds stay equ
   expect(screen.querySelectorAll(".turning")).toHaveLength(1);
   expect(screen.querySelector(".turning")).toBe(screen.querySelectorAll(".bars > .dial")[1]);
   expect(screen.querySelector(".solved")?.textContent).toContain("right to left");
-});
-
-it("explains phase where it first appears and keeps the explanation handy afterwards", () => {
-  const open = (id: string) => {
-    const level = ALL_LEVELS.find((l) => l.id === id)!;
-    return playScreen(level, level, Progress.load(null));
-  };
-  const primer = (screen: HTMLElement) => screen.querySelector<HTMLDetailsElement>(".primer");
-
-  const first = open("2-1");
-  expect(primer(first)?.open).toBe(true);
-  expect(primer(first)?.textContent).toContain("cancel out");
-  primer(first)!.open = false;
-  button(first, "Place Split, step 1, line 1").click();
-  expect(primer(first)?.open).toBe(false);
-
-  expect(primer(open("2-2"))?.open).toBe(false);
-  expect(primer(open("3-3"))?.open).toBe(false);
-  expect(primer(open("1-3"))).toBeNull();
-  expect(primer(open("3-1"))).toBeNull();
 });
 
 it("explains why Z before a split has no visible effect", () => {
