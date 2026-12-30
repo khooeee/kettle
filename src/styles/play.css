@@ -131,6 +131,8 @@
 .actions, .tally { flex-wrap: wrap; }
 .shots > * + * { margin-top: 14px; }
 .tally span { padding-inline: 10px; background: var(--tint); border-radius: 8px; }
+.solved .shots { margin-top: 14px; }
+.solved .tally span { background: white; }
 .sandbox { width: min(100% - 56px, 1090px); padding-top: 20px; }
 .sandbox .board { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
 .sandbox .editor { justify-content: flex-start; }
