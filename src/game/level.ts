@@ -7,13 +7,13 @@ import type { Board } from "./board";
  */
 export interface Level extends Board {
   id: string;
-  /** The one idea this level teaches. */
-  lesson: string;
   goal: string;
+  /** The problem to solve, shown under the goal. How to solve it belongs in a hint. */
+  lesson: string;
   takeaway: string;
   /** Introduce gates one at a time on a single wire before teaching placement. */
   guided?: { hint: string; retry: string };
-  /** Return no hint to keep showing the selected gate's description. */
+  /** Called with no moves for the opening hint. Return nothing to describe the selected gate instead. */
   hint?: (moves: readonly Placement[]) => string | undefined;
   solution: Placement[];
   /** Also require the phase arrows to match, not just the bars. */

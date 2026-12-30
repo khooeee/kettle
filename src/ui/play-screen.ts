@@ -1,9 +1,9 @@
 import type { Board } from "../game/board";
 import { HIDDEN_PHASE } from "../game/chapters/hidden-phase";
 import { isSolved } from "../game/is-solved";
+import { knowsPlacing } from "../game/knows-placing";
 import type { Level } from "../game/level";
 import { levelTarget } from "../game/level-target";
-import { newGates } from "../game/new-gates";
 import type { Progress } from "../game/progress";
 import { starRating } from "../game/star-rating";
 import { Circuit } from "../quantum/circuit";
@@ -16,24 +16,24 @@ import { gatePalette } from "./gate-palette";
 import { GATE_STYLE } from "./gate-style";
 import { h } from "./h";
 import { icon } from "./icon";
-import { levelStatus } from "./level-status";
+import { lightbulb } from "./lightbulb";
 import { outcomeBars } from "./outcome-bars";
 import { phasePrimer } from "./phase-primer";
 import { screenHeader } from "./screen-header";
 import { shotControls } from "./shot-controls";
+import { solvedMessage } from "./solved-message";
 
 export function playScreen(board: Board, level: Level | null, progress: Progress): HTMLElement {
   const game = h("div", { class: "game" });
   const aboutPhase = !!level && (!!level.matchPhase || HIDDEN_PHASE.levels.includes(level));
+  const phaseLesson = level === HIDDEN_PHASE.levels[0];
   const root = h("main", { class: level ? "play" : "play sandbox" },
     screenHeader(level, board.qubits),
-    // Open it where phase first appears, then keep it handy.
-    aboutPhase && phasePrimer(level === HIDDEN_PHASE.levels[0]),
+    phaseLesson && phasePrimer(),
     game,
   );
   const guided = !!level?.guided;
   const target = level ? levelTarget(level) : null;
-  const introduced = level ? newGates(level) : [];
   const start = Circuit.build(board.qubits, board.columns, board.locked);
   const tally = new Array<number>(1 << board.qubits).fill(0);
 
@@ -42,6 +42,7 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
   let inspect: number | null = null;
   let lastShot: number | null = null;
   let exploring = !level;
+  let phaseHelpOpen = false;
   let previous: DensityMatrix | null = null;
 
   function viewStep(step: number | null) {
@@ -85,9 +86,7 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
         onSlot: (col, q) => edit(circuit.cell(col, q) ? circuit.remove(col, q) : circuit.place(col, q, tool)),
       }),
       palette,
-      ...introduced.map((kind) => h("p", { class: "note new-gate" },
-        h("strong", {}, `New: ${GATE_STYLE[kind].name}. `), GATE_STYLE[kind].realName)),
-      !guided ? h("p", { class: "note" }, "Pick a gate, then tap a +. Steps run left to right. Tap a gate you placed to remove it.") : null,
+      !level ? h("p", { class: "note" }, "Pick a gate, then tap a +. Steps run left to right. Tap a gate you placed to remove it.") : null,
       !level ? h("p", { class: "note" }, `${GATE_STYLE[tool].about} ${GATE_STYLE[tool].realName}`) : null,
     );
     const outcomes = outcomeBars(shown, {
@@ -135,7 +134,13 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
     const showTools = !guided || exploring || used > 0;
     const panel = h("div", { class: "board" }, editor, outcomes,
       showTools && tools,
-      level ? levelStatus(level, moves, solved, tool) : null,
+      level && (solved ? solvedMessage(level, used) : lightbulb({
+        level, moves, tool,
+        knowsPlacing: knowsPlacing(progress),
+        phaseHelp: aboutPhase && !phaseLesson
+          ? { open: phaseHelpOpen, onToggle: () => { phaseHelpOpen = !phaseHelpOpen; render(); } }
+          : null,
+      })),
     );
 
     // Preserve keyboard focus and the position of wide circuits across moves.

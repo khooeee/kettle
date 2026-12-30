@@ -16,11 +16,12 @@
 
 .primer summary:hover { color: var(--accent); }
 .primer[open] .icon-down { transform: rotate(180deg); }
-.primer p { max-width: 78ch; text-wrap: pretty; }
-.primer p + p { margin-top: 8px; }
+.phase-explanation { font-size: 16px; font-weight: 600; }
+.phase-explanation p { max-width: 78ch; text-wrap: pretty; }
+.phase-explanation p + p { margin-top: 8px; }
 .primer-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-block: 14px; }
-.primer figure { margin: 0; padding: 12px 18px 14px; border-radius: 14px; background: white; }
-.primer figcaption { font-size: 15px; }
+.primer-pair figure { margin: 0; padding: 12px 18px 14px; border-radius: 14px; background: white; }
+.primer-pair figcaption { font-size: 15px; }
 
 .wave-sum { display: flex; align-items: center; gap: 6px; font: 550 20px var(--display); }
 .wave-sum .dial { flex-shrink: 0; }
@@ -31,5 +32,5 @@
 @media (max-width: 800px) {
   .primer { padding-inline: 18px; margin-bottom: 20px; }
   .primer-pair { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .primer figure { padding: 6px 14px 12px; }
+  .primer-pair figure { padding: 6px 14px 12px; }
 }
