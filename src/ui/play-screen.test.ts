@@ -25,7 +25,7 @@ it("starts with one move, saves the win, then resumes at the next unsolved puzzl
   history.replaceState(null, "", "/");
   startRouter(root);
   expect(location.hash).toBe("#/level/1-1");
-  expect(root.querySelectorAll("button")).toHaveLength(1);
+  expect(root.querySelectorAll("main button")).toHaveLength(1);
   expect(root.querySelector(".dial, .stars, .shots, .chapter")).toBeNull();
   expect(chances(root)).toEqual(["100%", "0%"]);
   button(root, "Flip (X)").focus();

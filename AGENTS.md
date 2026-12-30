@@ -22,6 +22,7 @@ Play locally: `npm install`, then `npm run dev`.
 - `src/styles/` contains shared and menu styles, the puzzle layout, the phase explanation, the circuit, the line labels and the chance bars.
 - `src/ui/` builds the screens with plain DOM and SVG helpers.
   - `router.ts` opens the first unfinished puzzle at `#/`. Other routes include `#/puzzles`, `#/level/<id>` and `#/sandbox/<qubits>`.
+  - `navigation.ts` is the top bar. Its Why Kettle? button opens `why-kettle.ts`, a note about the name, over the current screen.
   - `level-select-screen.ts` lists chapters, available puzzles and saved stars. `reset-progress.ts` erases the stars after a confirmation.
   - `play-screen.ts` manages moves, step inspection, measurements and scoring. Guided levels append moves on one wire after any fixed starting gates. Other boards use the placement grid in `circuit-view.ts`.
   - `explore-panel.ts` is Measure and explore, which only the Sandbox has. A puzzle marked `tryMeasuring` puts the measuring buttons (`shot-controls.ts`) in its solved message instead.
