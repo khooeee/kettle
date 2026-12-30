@@ -1,9 +1,10 @@
 import { h } from "./h";
 import { icon } from "./icon";
 import { s } from "./s";
+import { whyKettle } from "./why-kettle";
 
 export function navigation(): HTMLElement {
-  return h(
+  const nav = h(
     "nav",
     { class: "nav", "aria-label": "Main" },
     h(
@@ -18,5 +19,8 @@ export function navigation(): HTMLElement {
     ),
     h("a", { href: "#/puzzles" }, icon("puzzles", 18), "Puzzles"),
     h("a", { href: "#/sandbox/2" }, icon("flask"), "Sandbox"),
+    h("button", { "aria-label": "Why Kettle?", "aria-haspopup": "dialog", onclick: () => whyKettle(nav) },
+      h("span", {}, "Why", h("span", { class: "nav-extra" }, " Kettle"), "?")),
   );
+  return nav;
 }
