@@ -48,7 +48,7 @@ export const FLIP_AND_SPLIT: Chapter = {
       },
       goal: "Get back to 0",
       lesson: "We’ve already split the chances with an H gate. Find a move that makes 0 certain again.",
-      takeaway: "H can undo the split. The two paths to 1 cancel each other out. That’s interference.",
+      takeaway: "Your second Split acted on both the 0 and the 1, so two paths lead to each answer. The paths to 0 add up, so you always get 0. The paths to 1 cancel out, so you never get 1. That adding and canceling is called interference.",
       solution: [at("H", 0, 1)],
     },
     {
