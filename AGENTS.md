@@ -19,10 +19,10 @@ Play locally: `npm install`, then `npm run dev`.
   - `levels.test.ts` checks that every solution solves its level and that the starting board does not. Run it after editing levels.
   - `new-gates.ts` finds the gates a level offers for the first time. The lightbulb gives their real-world names from `gate-style.ts`.
   - `progress.ts` saves stars in localStorage. `is-unlocked.ts` opens each chapter's first level and the next level after a solve.
-- `src/styles/` contains shared and menu styles, the puzzle layout, the phase explanation, the circuit, the line labels and the chance bars.
+- `src/styles/` contains shared and menu styles, the puzzle layout, the phase explanation, the circuit, the line labels, the chance bars and `dark.css` for the dark theme.
 - `src/ui/` builds the screens with plain DOM and SVG helpers.
   - `router.ts` opens the first unfinished puzzle at `#/`. Other routes include `#/puzzles`, `#/level/<id>` and `#/sandbox/<qubits>`.
-  - `navigation.ts` is the top bar. Its Why Kettle? button opens `why-kettle.ts`, a note about the name, over the current screen.
+  - `navigation.ts` is the top bar. Its Why Kettle? button opens `why-kettle.ts`, a note about the name, over the current screen. `theme.ts` provides the saved Light/Dark switch.
   - `level-select-screen.ts` lists every chapter's puzzles and saved stars, always in full. `reset-progress.ts` erases the stars after a confirmation.
   - `play-screen.ts` manages moves, step inspection, measurements and scoring. Guided levels append moves on one wire after any fixed starting gates. Other boards use the placement grid in `circuit-view.ts`.
   - `explore-panel.ts` is Measure and explore, which only the Sandbox has. A puzzle marked `tryMeasuring` puts the measuring buttons (`shot-controls.ts`) in its solved message instead.

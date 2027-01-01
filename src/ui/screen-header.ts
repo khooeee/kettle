@@ -1,7 +1,7 @@
 import { ALL_LEVELS } from "../game/all-levels";
 import type { Level } from "../game/level";
 import { h } from "./h";
-import kettle from "./kettle.svg";
+import { kettleArt } from "./kettle-art";
 
 export function screenHeader(level: Level | null, qubits: number): HTMLElement {
   if (!level) {
@@ -29,6 +29,6 @@ export function screenHeader(level: Level | null, qubits: number): HTMLElement {
       h("h1", {}, level.goal),
       h("p", { class: "lesson" }, level.lesson),
     ),
-    h("img", { class: "mascot", src: kettle, alt: "", width: 210, height: 172 }),
+    kettleArt(),
   );
 }

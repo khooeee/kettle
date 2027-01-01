@@ -14,7 +14,7 @@ export function phaseDial(amplitude: Complex, previous?: Complex): SVGSVGElement
       style: offset ? `--from-angle:${offset}deg` : null,
       role: "img", "aria-label": degrees === null ? "No phase" : `Phase ${degrees} degrees`,
     },
-    s("circle", { r: 12, fill: "white", stroke: "currentColor", opacity: degrees === null ? 0.15 : 1 }),
+    s("circle", { r: 12, fill: "var(--surface)", stroke: "currentColor", opacity: degrees === null ? 0.15 : 1 }),
     degrees !== null ? s("path", {
       d: "M-7 0h14M2-5l5 5-5 5", transform: `rotate(${-degrees})`,
       stroke: "currentColor", "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none",

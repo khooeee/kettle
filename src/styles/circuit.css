@@ -33,7 +33,7 @@
   place-items: center;
   min-width: 36px;
   height: 36px;
-  background: #fff;
+  background: var(--surface);
   border: var(--outline);
   padding: 0 6px;
   border-radius: 18px;
@@ -68,13 +68,13 @@
   border: var(--outline);
   border-radius: 12px;
   font: 550 24px var(--display);
-  color: white;
+  color: var(--on-color);
   background: var(--gate);
 }
 
 .slot.empty {
-  background: white;
-  border: 2px dashed #89819e;
+  background: var(--surface);
+  border: 2px dashed var(--empty-border);
   color: var(--accent);
   font-family: Nunito, sans-serif;
   font-weight: 750;
@@ -88,12 +88,12 @@
   right: -5px;
   padding: 2px;
   border-radius: 5px;
-  color: white;
+  color: var(--surface);
   background: var(--ink);
 }
 
 button.slot:hover { border-color: var(--gate); transform: scale(1.05); }
-button.filled:hover { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--gate); }
+button.filled:hover { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gate); }
 .palette {
   display: flex;
   flex-wrap: wrap;
@@ -106,12 +106,12 @@ button.filled:hover { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--gate); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: white;
+  background: var(--surface);
   border-radius: 13px;
   padding: 7px 12px 7px 7px;
   font: 550 18px var(--display);
   border: var(--outline);
-  box-shadow: 0 3px var(--ink);
+  box-shadow: 0 3px var(--shadow);
 }
 
 .chip {
@@ -120,13 +120,13 @@ button.filled:hover { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--gate); }
   display: grid;
   place-items: center;
   border-radius: 7px;
-  color: white;
+  color: var(--on-color);
   font-size: 19px;
   background: var(--gate);
 }
 
-.gate-button[aria-pressed="true"], .guided .gate-button { background: var(--gate); color: white; }
-.gate-button[aria-pressed="true"] .chip, .guided .chip { background: white; color: var(--gate); }
+.gate-button[aria-pressed="true"], .guided .gate-button { background: var(--gate); color: var(--on-color); }
+.gate-button[aria-pressed="true"] .chip, .guided .chip { background: var(--chip); color: var(--gate); }
 .gate-button:disabled { opacity: 0.55; cursor: default; }
 
 .guided { justify-content: center; gap: 14px; }
@@ -136,7 +136,7 @@ button.filled:hover { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--gate); }
   padding: 11px;
   gap: 12px;
   font-size: 21px;
-  box-shadow: 0 4px var(--ink);
+  box-shadow: 0 4px var(--shadow);
 }
 
 @media (max-width: 960px) {

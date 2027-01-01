@@ -3,7 +3,7 @@
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  color: var(--ink);
+  color: var(--wire-ink);
   background: var(--wire);
   font: 550 19px var(--display);
 }
@@ -39,7 +39,7 @@
   align-items: center;
   width: var(--reading);
   padding-left: 5px;
-  background: #f4f1ff;
+  background: var(--editor);
   font-size: 14px;
   font-weight: 850;
   line-height: 1.15;

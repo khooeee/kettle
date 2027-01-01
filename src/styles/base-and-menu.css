@@ -13,13 +13,37 @@
 }
 
 :root {
+  color-scheme: light;
   --paper: #fffaf0;
+  --surface: #fff;
+  --editor: #f4f1ff;
+  --editor-dot: #dcd6f1;
   --ink: #282542;
   --muted: #625f76;
+  --lesson: #514d65;
   --line: #dedce9;
   --accent: #6142c4;
   --tint: #f3efff;
   --gold: #ffca39;
+  --gold-ink: #282542;
+  --focus: #1668d3;
+  --shadow: #282542;
+  --on-accent: #fff;
+  --on-color: #fff;
+  --chip: #fff;
+  --hint: #fff8df;
+  --solved: #e3f9ec;
+  --success: #11684e;
+  --wave-total: #16806e;
+  --success-bg: #e2f7ee;
+  --track: #eeecf5;
+  --bar: #7559dd;
+  --bar-solved: #1ea880;
+  --bit: #f3f2f7;
+  --empty-border: #89819e;
+  --wire-ink: #282542;
+  --danger: #b3261e;
+  --on-danger: #fff;
   --outline: 2px solid var(--ink);
   --display: Fredoka, "Trebuchet MS", sans-serif;
   font: 600 16px/1.45 Nunito, system-ui, sans-serif;
@@ -34,7 +58,7 @@ button, a, summary { color: inherit; cursor: pointer; font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { padding: 0; border: 0; background: none; }
 a { text-decoration: none; }
-:focus-visible { outline: 3px solid #1668d3; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .icon { flex-shrink: 0; vertical-align: middle; }
 h1, h2, h3 { font: 600 24px/1.12 var(--display); }
 h1 { font-size: clamp(36px, 5vw, 58px); letter-spacing: -0.018em; text-wrap: balance; }
@@ -64,17 +88,18 @@ strong { font-weight: 850; }
 
 .nav > a:hover, .nav > button:hover, .quiet:hover, .disclosure:hover { color: var(--accent); }
 .nav .brand { margin-right: auto; font: 650 33px/1 var(--display); letter-spacing: -1px; }
+.nav .theme-toggle .icon { display: block; }
 
 main { padding-block: clamp(30px, 6vh, 84px) 64px; }
-.lesson { font-size: 19px; max-width: 53ch; margin-top: 14px; color: #514d65; text-wrap: pretty; }
+.lesson { font-size: 19px; max-width: 53ch; margin-top: 14px; color: var(--lesson); text-wrap: pretty; }
 .menu { padding-top: 24px; }
 .menu .lesson { margin-bottom: 30px; }
 .chapter {
   margin-block: 16px;
   border-radius: 20px;
-  background: white;
+  background: var(--surface);
   border: var(--outline);
-  box-shadow: 0 3px var(--ink);
+  box-shadow: 0 3px var(--shadow);
   overflow: hidden;
 }
 
@@ -91,6 +116,7 @@ summary:focus-visible, .puzzle:focus-visible { outline-offset: -5px; }
 .disclosure[aria-expanded="true"] .icon-down { transform: rotate(180deg); }
 .chapter-no {
   background: var(--gold);
+  color: var(--gold-ink);
   width: 34px;
   height: 34px;
   display: grid;
@@ -105,11 +131,11 @@ summary:focus-visible, .puzzle:focus-visible { outline-offset: -5px; }
 .blurb { padding: 0 22px 16px; font-size: 15px; }
 .puzzle { border-top: 1px solid var(--line); justify-content: space-between; }
 a.puzzle:hover { background: var(--tint); color: var(--accent); }
-.stars { white-space: nowrap; color: var(--gold); -webkit-text-stroke: 1px var(--ink); font-size: 21px; letter-spacing: 2px; }
+.stars { white-space: nowrap; color: var(--gold); -webkit-text-stroke: 1px var(--gold-ink); font-size: 21px; letter-spacing: 2px; }
 
 .reset-progress { margin-top: 28px; }
 .reset-progress p { flex-basis: 100%; }
-.reset-progress .actions .danger { background: #b3261e; color: white; }
+.reset-progress .actions .danger { background: var(--danger); color: var(--on-danger); }
 
 @media (max-width: 640px) {
   .nav, main { width: calc(100% - 32px); }

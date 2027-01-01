@@ -1,6 +1,7 @@
 import { h } from "./h";
 import { icon } from "./icon";
 import { s } from "./s";
+import { themeToggle } from "./theme";
 import { whyKettle } from "./why-kettle";
 
 export function navigation(): HTMLElement {
@@ -21,6 +22,7 @@ export function navigation(): HTMLElement {
     h("a", { href: "#/sandbox/2" }, icon("flask"), "Sandbox"),
     h("button", { "aria-label": "Why Kettle?", "aria-haspopup": "dialog", onclick: () => whyKettle(nav) },
       h("span", {}, "Why", h("span", { class: "nav-extra" }, " Kettle"), "?")),
+    themeToggle(),
   );
   return nav;
 }
