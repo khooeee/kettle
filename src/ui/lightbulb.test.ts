@@ -79,8 +79,9 @@ it("explains phase above the board in its first puzzle and beside the lightbulb 
   first.click("Place Split, step 1, line 1");
   expect(primer.open).toBe(false);
 
-  for (const id of ["2-2", "3-3"]) {
+  for (const id of ["2-2", "2-3", "2-4", "2-5", "3-3"]) {
     const { screen, click } = open(id);
+    expect(Array.from(screen.querySelectorAll(".help > button"), (el) => el.id)).toEqual(["phase-help", "solve"]);
     expect(screen.querySelector(".primer, .phase-explanation")).toBeNull();
     screen.querySelector<HTMLElement>("#phase-help")!.focus();
     click("What’s a phase?");
