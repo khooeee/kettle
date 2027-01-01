@@ -39,6 +39,7 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
   const tally = new Array<number>(1 << board.qubits).fill(0);
 
   let circuit = start;
+  let assisted = false;
   let tool: GateKind = board.gates[0];
   let inspect: number | null = null;
   let lastShot: number | null = null;
@@ -53,9 +54,15 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
     render();
   }
 
-  function edit(next: Circuit) {
+  function edit(next: Circuit, withSolution = false) {
     circuit = next;
+    assisted = withSolution;
     viewStep(null);
+  }
+
+  function solve() {
+    if (!level) return;
+    edit(Circuit.build(board.qubits, board.columns, board.locked, level.solution), true);
   }
 
   function render() {
@@ -65,7 +72,7 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
     const solved = level !== null && target !== null && isSolved(level, final, target);
     const moves = circuit.playerGates();
     const used = moves.length;
-    if (level && solved) progress.record(level.id, starRating(used, level.solution.length));
+    if (level && solved) progress.record(level.id, assisted ? 1 : starRating(used, level.solution.length));
 
     const steps = guided ? board.locked.length + used : board.columns;
     const palette = gatePalette(board.gates, guided ? null : tool, (kind) => {
@@ -123,9 +130,10 @@ export function playScreen(board: Board, level: Level | null, progress: Progress
         },
         onView: viewStep,
       }),
-      level && (solved ? solvedMessage(level, used, level.tryMeasuring ? shots() : null) : lightbulb({
+      level && (solved ? solvedMessage(level, used, level.tryMeasuring ? shots() : null, assisted) : lightbulb({
         level, moves, tool,
         knowsPlacing: knowsPlacing(progress),
+        onSolve: solve,
         phaseHelp: aboutPhase && !phaseLesson
           ? { open: phaseHelpOpen, onToggle: () => { phaseHelpOpen = !phaseHelpOpen; render(); } }
           : null,

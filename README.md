@@ -8,6 +8,8 @@ The first three puzzles put each move on the line for you. Then you choose where
 
 With two or more qubits, each line has a letter and color that match its digit in the results. The end of the line shows what that qubit gives on its own.
 
+Stuck? Choose **Solve** in a puzzle’s help area to fill in the reference circuit. It completes the puzzle with one star and unlocks the next puzzle; solving it yourself can earn more stars.
+
 ## Puzzles
 
 1. **Flip and Split** introduces the X and H gates and superposition.
