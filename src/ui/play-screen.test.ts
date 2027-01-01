@@ -26,7 +26,7 @@ it("starts with one move, saves the win, then resumes at the next unsolved puzzl
   history.replaceState(null, "", "/");
   startRouter(root);
   expect(location.hash).toBe("#/level/1-1");
-  expect(root.querySelectorAll("main button")).toHaveLength(1);
+  expect(root.querySelectorAll("main .gate-button")).toHaveLength(1);
   expect(root.querySelector(".dial, .stars, .shots, .chapter")).toBeNull();
   expect(chances(root)).toEqual(["100%", "0%"]);
   button(root, "Flip (X)").focus();
@@ -229,4 +229,13 @@ it.each(ALL_LEVELS)("can solve $id with the visible controls", (level) => {
   expect(progress.starsFor(level.id)).toBe(3);
   expect(screen.querySelector("#explore")).toBeNull();
   expect(screen.querySelectorAll(".solved .shots")).toHaveLength(level.id === "1-2" ? 1 : 0);
+});
+
+it.each(ALL_LEVELS)("can solve $id with the Solve button", (level) => {
+  const progress = Progress.load(null);
+  const screen = playScreen(level, level, progress);
+  button(screen, "Solve").click();
+  expect(screen.querySelector(".solved")?.textContent).toContain("Solved with help!");
+  expect(screen.querySelector(".solved")?.textContent).toContain(level.takeaway);
+  expect(progress.starsFor(level.id)).toBe(1);
 });
