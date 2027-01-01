@@ -3,9 +3,9 @@
   padding: 0;
   border: 2.5px solid var(--ink);
   border-radius: 26px;
-  background: white;
+  background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 6px var(--ink);
+  box-shadow: 0 6px var(--shadow);
 }
 
 .why::backdrop { background: rgb(40 37 66 / 45%); }
@@ -20,6 +20,9 @@
   border-radius: 18px;
   background: var(--tint);
 }
+
+.why-kettle-art { width: 126px; flex-shrink: 0; color: var(--ink); }
+.why-kettle-art svg { display: block; width: 100%; height: auto; }
 
 .why p { margin-top: 10px; text-wrap: pretty; }
 .why .primary { margin-top: 22px; }

@@ -17,6 +17,8 @@ With two or more qubits, each line has a letter and color that match its digit i
 
 Kettle saves your stars in your browser and opens the first unfinished puzzle when you return. Use **Puzzles** to pick a chapter or **Sandbox** to try every gate on up to four qubits. To start over, choose **Reset progress** at the bottom of **Puzzles**.
 
+Use the **Dark** or **Light** button in the top bar to switch themes. Kettle initially follows your device setting and remembers your choice.
+
 ## Play
 
 ```bash

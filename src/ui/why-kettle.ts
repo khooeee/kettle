@@ -1,5 +1,5 @@
 import { h } from "./h";
-import kettle from "./kettle.svg";
+import { kettleArt } from "./kettle-art";
 import { s } from "./s";
 
 /** Opens a short note about the game's name on top of the current screen. */
@@ -9,7 +9,7 @@ export function whyKettle(host: HTMLElement): void {
     { class: "why", "aria-labelledby": "why-title", onclick: (event) => { if (event.target === dialog) dialog.close(); } },
     h("div", { class: "why-body" },
       h("div", { class: "why-pun", role: "img", "aria-label": "A ket and a kettle" },
-        ketSymbol(), h("img", { src: kettle, alt: "", width: 126, height: 103 })),
+        ketSymbol(), kettleArt("why-kettle-art")),
       h("h2", { id: "why-title" }, "Why Kettle?"),
       h("p", {}, "Physicists write a qubit that’s 0 as |0⟩. That symbol is called a ", h("strong", {}, "ket"), "."),
       h("p", {}, "Every line in this game starts with a ket, so the game became Kettle."),

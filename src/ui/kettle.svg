@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 172" fill="none">
   <ellipse cx="108" cy="156" rx="57" ry="7" fill="#e7dcc8"/>
-  <g stroke="#282542" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
     <!-- Steam and glints -->
     <path d="M32 48c-13-11 10-14 0-27M43 48c-8-8 7-12 2-20" stroke-width="4"/>
     <path d="M171 34q2 12 13 14-11 2-13 14-2-12-13-14 11-2 13-14Z" fill="#ffcc41" stroke-width="3.5"/>

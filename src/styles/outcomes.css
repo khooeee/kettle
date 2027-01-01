@@ -10,12 +10,12 @@
 
 .result-heading { grid-column: span 2; justify-self: start; }
 .goal-heading { display: inline-flex; gap: 4px; align-items: center; }
-.bars .bit { background: #f3f2f7; color: var(--ink); border: 0; }
+.bars .bit { background: var(--bit); color: var(--ink); border: 0; }
 .track {
   height: 25px;
   width: 100%;
   border-radius: 9px;
-  background: #eeecf5;
+  background: var(--track);
   overflow: hidden;
 }
 
@@ -25,7 +25,7 @@
   animation: change-odds 350ms ease-out;
   height: 100%;
   border-radius: inherit;
-  background: repeating-linear-gradient(-45deg, transparent 0 10px, #ffffff29 10px 17px), #7559dd;
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, #ffffff29 10px 17px), var(--bar);
 }
 
 .pct, .target {
@@ -43,11 +43,11 @@
   gap: 5px;
   border-radius: 10px;
   padding: 6px 9px;
-  background: #e2f7ee;
-  color: #11684e;
+  background: var(--success-bg);
+  color: var(--success);
 }
 
-.board:has(.solved) .fill { background-color: #1ea880; }
+.board:has(.solved) .fill { background-color: var(--bar-solved); }
 .dial { display: block; }
 .dial.turning {
   transform-origin: center;
