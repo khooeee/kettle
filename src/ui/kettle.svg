@@ -22,8 +22,8 @@
       <path d="M76 74q30-33 64 0" fill="#ffcd41"/>
       <rect x="70" y="69" width="76" height="10" rx="5" fill="#ffe78f"/>
       <!-- Face -->
-      <path d="M85 108v5m43-5v5" stroke-width="8"/>
-      <path d="M99 115q7 11 15 0"/>
+      <path d="M85 108v5m43-5v5" stroke="#282542" stroke-width="8"/>
+      <path d="M99 115q7 11 15 0" stroke="#282542"/>
       <path d="M73 119h6m55 0h6" stroke="#ff8771" stroke-width="7"/>
     </g>
   </g>
