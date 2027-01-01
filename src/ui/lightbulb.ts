@@ -25,10 +25,10 @@ export function lightbulb(options: Options): HTMLElement {
   return h("div", { class: "feedback help" },
     icon("bulb", 26),
     h("div", { class: "message", role: "status" }, ...(options.moves.length ? [nextMove(options)] : firstMove(options))),
-    h("button", { id: "solve", class: "quiet", onclick: options.onSolve }, "Solve"),
     phaseHelp && h("button", {
       id: "phase-help", class: "quiet", "aria-expanded": String(phaseHelp.open), onclick: phaseHelp.onToggle,
     }, "What’s a phase?", icon("down", 16)),
+    h("button", { id: "solve", class: "quiet", onclick: options.onSolve }, "Solve"),
     phaseHelp?.open && phaseExplanation(),
   );
 }
