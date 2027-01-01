@@ -5,7 +5,7 @@
     <path d="M32 48c-13-11 10-14 0-27M43 48c-8-8 7-12 2-20" stroke-width="4"/>
     <path d="M171 34q2 12 13 14-11 2-13 14-2-12-13-14 11-2 13-14Z" fill="#ffcc41" stroke-width="3.5"/>
     <path d="M192 73v12m-6-6h12M24 115v12m-6-6h12" stroke-width="3.5"/>
-    <g transform="rotate(-7 108 99)" stroke-width="4.5">
+    <g transform="rotate(-7 108 99)" stroke="#282542" stroke-width="4.5">
       <!-- Arch handle with rubber grip -->
       <path d="M70 90C44 2 179-1 149 94" stroke-width="12"/>
       <path d="M70 90C44 2 179-1 149 94" stroke="#9992ef" stroke-width="4"/>
